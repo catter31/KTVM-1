@@ -1,0 +1,2424 @@
+<!DOCTYPE html>
+<html lang="vi" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thi Thử Kinh Tế Vi Mô 1 – 80 Câu Chuẩn NEU</title>
+  <!-- Tải font Inter để hiển thị tiếng Việt sắc nét và chuyên nghiệp -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tải Tailwind CSS qua CDN và cấu hình Dark Mode theo class -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            neu: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              600: '#1d4ed8',
+              700: '#00478f',
+              800: '#003873',
+              900: '#00244d',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tùy chỉnh thanh cuộn và hiệu ứng chuyển cảnh mượt mà */
+    html { font-family: 'Inter', system-ui, sans-serif; }
+    .math-var { font-style: italic; font-family: 'Georgia', 'Times New Roman', serif; }
+    .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 0.85em; line-height: 1.05; margin: 0 2px; }
+    .frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 3px; }
+    .frac > span:last-child { padding: 0 3px; }
+    .exam-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.92rem; }
+    .exam-table th, .exam-table td { border: 1px solid #cbd5e1; padding: 8px 12px; text-align: center; }
+    .exam-table th { background-color: #f1f5f9; font-weight: 600; }
+    .dark .exam-table th { background-color: #1e293b; border-color: #334155; }
+    .dark .exam-table td { border-color: #334155; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #475569; }
+    @keyframes pulse-soft { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
+    .timer-urgent { animation: pulse-soft 1s infinite; }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    /* Nút đáp án khi chạm trên thiết bị di động */
+    .opt-btn { -webkit-tap-highlight-color: transparent; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-blue-200 dark:selection:bg-blue-800">
+
+  <!-- ===================== THANH TIÊU ĐỀ CỐ ĐỊNH ===================== -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Logo & Tên bài thi -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-neu-800 to-neu-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">
+          NEU
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold truncate leading-tight text-neu-900 dark:text-white">
+            Kinh Tế Vi Mô 1
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate" id="header-subtitle">
+            Cấu trúc thi kết thúc học phần (80 câu)
+          </p>
+        </div>
+      </div>
+
+      <!-- Đồng hồ đếm ngược (chỉ hiện khi đang thi) -->
+      <div id="header-timer-wrap" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-sm sm:text-base font-bold">
+        <svg class="w-4 h-4 text-neu-700 dark:text-blue-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/>
+        </svg>
+        <span id="timer-display">90:00</span>
+      </div>
+
+      <!-- Các công cụ nhanh -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Nút Bảng công thức -->
+        <button id="btn-open-formula" type="button" title="Tra cứu công thức nhanh" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5 text-xs font-semibold">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+          <span class="hidden md:inline">Công thức</span>
+        </button>
+        <!-- Nút Máy tính bỏ túi -->
+        <button id="btn-open-calc" type="button" title="Máy tính mini" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5 text-xs font-semibold">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>
+          </svg>
+          <span class="hidden md:inline">Máy tính</span>
+        </button>
+        <!-- Nút Chuyển sáng/tối -->
+        <button id="btn-theme-toggle" type="button" title="Đổi giao diện Sáng / Tối" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          </svg>
+          <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+        </button>
+        <!-- Nút Nộp bài (khi đang làm) -->
+        <button id="btn-submit-top" type="button" class="hidden px-3.5 py-2 rounded-xl bg-neu-800 hover:bg-neu-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-all active:scale-95">
+          Nộp bài
+        </button>
+        <!-- Nút mở bảng câu hỏi trên Mobile -->
+        <button id="btn-mobile-nav" type="button" class="hidden lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <!-- Thanh tiến độ làm bài mỏng dưới header -->
+    <div id="header-progress-track" class="hidden h-1 w-full bg-slate-200 dark:bg-slate-800">
+      <div id="header-progress-bar" class="h-full bg-gradient-to-r from-neu-700 to-blue-500 transition-all duration-300" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <!-- ===================== MÀN HÌNH 1: CẤU HÌNH & BẮT ĐẦU ===================== -->
+  <main id="screen-start" class="max-w-4xl mx-auto px-4 py-6 sm:py-10 fade-in">
+    <!-- Banner khôi phục phiên thi cũ (nếu có) -->
+    <div id="resume-banner" class="hidden mb-6 p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div>
+        <p class="font-bold text-amber-900 dark:text-amber-300 text-sm">Bạn có một bài thi đang làm dở!</p>
+        <p id="resume-info" class="text-xs text-amber-800 dark:text-amber-200/80 mt-0.5"></p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-discard-saved" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-amber-900 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/50 transition">Xóa bản cũ</button>
+        <button id="btn-resume-saved" type="button" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white shadow-sm transition">Tiếp tục làm</button>
+      </div>
+    </div>
+
+    <!-- Hero Card -->
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+      <div class="bg-gradient-to-br from-neu-900 via-neu-800 to-blue-700 text-white p-6 sm:p-10 relative overflow-hidden">
+        <!-- Họa tiết nền hình học -->
+        <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-white/5 blur-2xl pointer-events-none"></div>
+        <div class="absolute right-8 bottom-4 w-32 h-32 rounded-full bg-gold-500/15 blur-xl pointer-events-none"></div>
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-semibold tracking-wide mb-4">
+            <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+            Đề Thi Kết Thúc Học Phần Chuẩn Format NEU
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            Kinh Tế Vi Mô 1 – 80 Câu Trắc Nghiệm
+          </h2>
+          <p class="mt-3 text-blue-100 text-sm sm:text-base max-w-2xl leading-relaxed">
+            Phiên bản đầy đủ 80 câu hỏi bám sát ma trận đề thi máy Đại học Kinh tế Quốc dân, bao phủ toàn bộ Chương 1 đến Chương 4, tập trung xử lý triệt để các câu bẫy lý thuyết và bài tập bấm máy nhanh.
+          </p>
+        </div>
+      </div>
+
+      <!-- Thống kê ma trận đề -->
+      <div class="p-6 sm:p-8 space-y-6">
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+            Cấu trúc phân bổ 80 câu hỏi
+          </h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80">
+              <div class="text-xs font-semibold text-neu-700 dark:text-blue-400">Chương 1</div>
+              <div class="text-xl font-extrabold mt-0.5">10 câu</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Tổng quan, PPF, OC</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80">
+              <div class="text-xs font-semibold text-neu-700 dark:text-blue-400">Chương 2</div>
+              <div class="text-xl font-extrabold mt-0.5">24 câu</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Cung cầu, Co giãn, Thuế</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80">
+              <div class="text-xs font-semibold text-neu-700 dark:text-blue-400">Chương 3</div>
+              <div class="text-xl font-extrabold mt-0.5">14 câu</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Phúc lợi, DWL, XNK</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80">
+              <div class="text-xs font-semibold text-neu-700 dark:text-blue-400">Chương 4</div>
+              <div class="text-xl font-extrabold mt-0.5">32 câu</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Chi phí &amp; 4 Thị trường</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tùy chọn chế độ thi -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="space-y-2.5">
+            <label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Chế độ làm bài</label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-mode="exam" class="mode-card p-3.5 rounded-2xl border-2 border-neu-700 bg-blue-50/70 dark:bg-blue-950/40 dark:border-blue-500 text-left transition-all">
+                <div class="font-bold text-sm text-neu-900 dark:text-white flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-neu-700 dark:bg-blue-400"></span> Thi thật NEU
+                </div>
+                <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Nộp bài mới chấm điểm và mở giải thích chi tiết.</p>
+              </button>
+              <button type="button" data-mode="practice" class="mode-card p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 text-left transition-all">
+                <div class="font-bold text-sm text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Luyện tập
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Chấm ngay từng câu và xem mẹo giải tại chỗ.</p>
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Phạm vi &amp; Thời gian</label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <select id="select-scope" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-neu-600">
+                <option value="all">Toàn bộ (80 câu)</option>
+                <option value="1">Chỉ Chương 1 (10 câu)</option>
+                <option value="2">Chỉ Chương 2 (24 câu)</option>
+                <option value="3">Chỉ Chương 3 (14 câu)</option>
+                <option value="4">Chỉ Chương 4 (32 câu)</option>
+                <option value="trap">Chuyên đề Bẫy đề thi</option>
+              </select>
+              <select id="select-duration" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-neu-600">
+                <option value="90" selected>90 phút (Chuẩn)</option>
+                <option value="75">75 phút (Tăng tốc)</option>
+                <option value="60">60 phút (Thử thách)</option>
+                <option value="0">Không giới hạn</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap items-center gap-4 pt-1 text-xs font-medium text-slate-600 dark:text-slate-300">
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                <input id="chk-shuffle-q" type="checkbox" class="w-4 h-4 rounded text-neu-700 focus:ring-neu-600" />
+                Xáo trộn thứ tự câu hỏi
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                <input id="chk-shuffle-opt" type="checkbox" checked class="w-4 h-4 rounded text-neu-700 focus:ring-neu-600" />
+                Xáo trộn đáp án A/B/C/D
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ghi chú phím tắt & Nút bắt đầu -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-200 dark:border-slate-800">
+          <div class="text-xs text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span>Phím tắt:</span>
+            <span><kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 font-mono text-[10px]">A-D</kbd> chọn</span>
+            <span><kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 font-mono text-[10px]">← →</kbd> chuyển câu</span>
+            <span><kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 font-mono text-[10px]">F</kbd> cắm cờ</span>
+          </div>
+          <button id="btn-start-exam" type="button" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-neu-800 to-blue-700 hover:from-neu-900 hover:to-blue-800 text-white font-bold text-base shadow-lg shadow-blue-900/20 transition-all active:scale-95 flex items-center justify-center gap-2">
+            Bắt đầu làm bài
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================== MÀN HÌNH 2: PHÒNG THI TƯƠNG TÁC ===================== -->
+  <section id="screen-exam" class="hidden max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Cột chính: Thẻ câu hỏi -->
+      <div class="lg:col-span-8 xl:col-span-9 space-y-4">
+        <div id="question-card" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-8 fade-in">
+          <!-- Meta tags của câu hỏi -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="q-number-badge" class="px-3 py-1 rounded-xl bg-neu-800 text-white text-xs sm:text-sm font-bold">
+                Câu 1 / 80
+              </span>
+              <span id="q-chapter-badge" class="px-2.5 py-1 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-neu-700 dark:text-blue-300 text-xs font-semibold border border-blue-200/70 dark:border-blue-800/70">
+                Chương 1
+              </span>
+              <span id="q-type-badge" class="px-2.5 py-1 rounded-xl text-xs font-semibold border">
+                Lý thuyết
+              </span>
+            </div>
+            <!-- Nút cắm cờ đánh dấu -->
+            <button id="btn-flag-q" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition-colors flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 5v16M5 5h12l-2 4 2 4H5"/>
+              </svg>
+              <span id="flag-label">Đánh dấu xem lại</span>
+            </button>
+          </div>
+
+          <!-- Nội dung câu hỏi -->
+          <div id="q-text" class="mt-5 text-base sm:text-lg font-semibold leading-relaxed text-slate-900 dark:text-slate-100"></div>
+
+          <!-- Danh sách 4 phương án A/B/C/D -->
+          <div id="q-options" class="mt-6 space-y-3"></div>
+
+          <!-- Hộp giải thích (hiện ở chế độ Luyện tập sau khi chọn) -->
+          <div id="q-explanation-box" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border fade-in">
+            <div class="flex items-center gap-2 font-bold text-sm mb-2" id="q-exp-title"></div>
+            <div class="text-sm leading-relaxed text-slate-700 dark:text-slate-200" id="q-exp-body"></div>
+          </div>
+        </div>
+
+        <!-- Thanh điều hướng dưới cùng -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-3 sm:p-4 flex items-center justify-between gap-2">
+          <button id="btn-prev" type="button" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-sm font-semibold transition flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            <span class="hidden sm:inline">Câu trước</span>
+          </button>
+
+          <div class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 text-center">
+            Đã trả lời: <span id="inline-answered" class="font-bold text-neu-700 dark:text-blue-400">0</span>/<span id="inline-total">80</span>
+          </div>
+
+          <button id="btn-next" type="button" class="px-5 py-2.5 rounded-xl bg-neu-800 hover:bg-neu-700 text-white text-sm font-semibold transition shadow-sm flex items-center gap-1.5 active:scale-95">
+            <span>Câu tiếp</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Cột phải: Bảng điều hướng 1–80 (Desktop sticky) -->
+      <aside class="hidden lg:block lg:col-span-4 xl:col-span-3 sticky top-20">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-sm text-slate-900 dark:text-white">Danh sách câu hỏi</h3>
+            <span id="sidebar-stats" class="text-xs font-semibold px-2 py-0.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-neu-700 dark:text-blue-300">0/80</span>
+          </div>
+
+          <!-- Bộ lọc nhanh -->
+          <div class="grid grid-cols-3 gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-[11px] font-semibold">
+            <button type="button" data-navfilter="all" class="nav-filter-btn py-1 rounded-lg bg-white dark:bg-slate-700 shadow-sm text-slate-900 dark:text-white">Tất cả</button>
+            <button type="button" data-navfilter="unanswered" class="nav-filter-btn py-1 rounded-lg text-slate-500 dark:text-slate-400">Chưa làm</button>
+            <button type="button" data-navfilter="flagged" class="nav-filter-btn py-1 rounded-lg text-slate-500 dark:text-slate-400">Gắn cờ</button>
+          </div>
+
+          <!-- Lưới nút câu hỏi -->
+          <div id="desktop-q-grid" class="grid grid-cols-5 gap-1.5 max-h-[52vh] overflow-y-auto pr-1"></div>
+
+          <!-- Chú thích màu -->
+          <div class="grid grid-cols-2 gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-neu-700"></span> Đã làm</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border-2 border-amber-500 bg-amber-100 dark:bg-amber-900/40"></span> Gắn cờ</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600"></span> Chưa làm</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded ring-2 ring-neu-600 bg-white dark:bg-slate-900"></span> Đang xem</div>
+          </div>
+
+          <button id="btn-submit-sidebar" type="button" class="w-full py-3 rounded-2xl bg-gradient-to-r from-neu-800 to-blue-700 hover:from-neu-900 hover:to-blue-800 text-white font-bold text-sm shadow-sm transition active:scale-95">
+            Nộp bài &amp; Chấm điểm
+          </button>
+          <button id="btn-exit-sidebar" type="button" class="w-full py-2 rounded-xl text-xs font-semibold text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition">
+            Thoát về màn hình chính
+          </button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================== MÀN HÌNH 3: KẾT QUẢ & PHÂN TÍCH CHI TIẾT ===================== -->
+  <section id="screen-result" class="hidden max-w-5xl mx-auto px-4 py-6 sm:py-10 space-y-6 fade-in">
+    <!-- Thẻ điểm tổng hợp -->
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+      <div class="p-6 sm:p-8 flex flex-col md:flex-row items-center gap-6 sm:gap-8">
+        <!-- Biểu đồ vòng tròn điểm số -->
+        <div class="relative w-36 h-36 sm:w-44 sm:h-44 shrink-0">
+          <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="10" class="text-slate-100 dark:text-slate-800"/>
+            <circle id="result-ring" cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73" class="text-neu-700 dark:text-blue-400 transition-all duration-700"/>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Thang 10</span>
+            <span id="result-score-10" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">0.00</span>
+            <span id="result-grade-badge" class="mt-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-neu-800 dark:bg-blue-900/60 dark:text-blue-200">F</span>
+          </div>
+        </div>
+
+        <!-- Chi tiết số câu đúng/sai/thời gian -->
+        <div class="flex-1 w-full text-center md:text-left">
+          <h2 id="result-headline" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Hoàn thành bài thi!</h2>
+          <p id="result-comment" class="text-sm text-slate-600 dark:text-slate-300 mt-1"></p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
+            <div class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800/60">
+              <div class="text-xs font-semibold text-emerald-700 dark:text-emerald-300">Đúng</div>
+              <div id="res-correct" class="text-xl font-extrabold text-emerald-800 dark:text-emerald-200">0</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200/70 dark:border-rose-800/60">
+              <div class="text-xs font-semibold text-rose-700 dark:text-rose-300">Sai</div>
+              <div id="res-wrong" class="text-xl font-extrabold text-rose-800 dark:text-rose-200">0</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-semibold text-slate-600 dark:text-slate-300">Bỏ qua</div>
+              <div id="res-skip" class="text-xl font-extrabold text-slate-800 dark:text-slate-100">0</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200/70 dark:border-blue-800/60">
+              <div class="text-xs font-semibold text-neu-700 dark:text-blue-300">Thời gian</div>
+              <div id="res-time" class="text-xl font-extrabold text-neu-900 dark:text-blue-200">00:00</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 mt-5">
+            <button id="btn-retry-wrong" type="button" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold shadow-sm transition active:scale-95">
+              Làm lại các câu sai/bỏ qua
+            </button>
+            <button id="btn-new-attempt" type="button" class="px-4 py-2.5 rounded-xl bg-neu-800 hover:bg-neu-700 text-white text-sm font-bold shadow-sm transition active:scale-95">
+              Thi lại đề mới
+            </button>
+            <button id="btn-back-home" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-semibold transition">
+              Trang chủ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phân tích theo từng chương -->
+      <div class="border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-6 sm:px-8">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+          Phân tích năng lực theo từng Chương
+        </h3>
+        <div id="chapter-breakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+    </div>
+
+    <!-- Xem lại lời giải chi tiết -->
+    <div class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Xem lại bài làm &amp; Lời giải chi tiết</h3>
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="review-filter-group" class="flex flex-wrap gap-1 bg-slate-200/70 dark:bg-slate-800 p-1 rounded-xl text-xs font-semibold">
+            <button type="button" data-revfilter="all" class="rev-filter-btn px-3 py-1.5 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm">Tất cả</button>
+            <button type="button" data-revfilter="wrong" class="rev-filter-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300">Sai</button>
+            <button type="button" data-revfilter="skip" class="rev-filter-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300">Bỏ qua</button>
+            <button type="button" data-revfilter="correct" class="rev-filter-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300">Đúng</button>
+            <button type="button" data-revfilter="flagged" class="rev-filter-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300">Gắn cờ</button>
+          </div>
+          <select id="review-ch-filter" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+            <option value="all">Mọi chương</option>
+            <option value="1">Chương 1</option>
+            <option value="2">Chương 2</option>
+            <option value="3">Chương 3</option>
+            <option value="4">Chương 4</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="review-list" class="space-y-4"></div>
+    </div>
+  </section>
+
+  <!-- ===================== DRAWER MOBILE: DANH SÁCH CÂU HỎI ===================== -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div id="mobile-drawer-backdrop" class="absolute inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-[85vw] max-w-sm bg-white dark:bg-slate-900 shadow-2xl p-4 flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <h3 class="font-bold text-base">Danh sách câu hỏi</h3>
+          <p id="mobile-drawer-stats" class="text-xs text-slate-500 dark:text-slate-400">0/80 câu đã chọn</p>
+        </div>
+        <button id="btn-close-mobile-drawer" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="mobile-q-grid" class="grid grid-cols-5 gap-2 py-4 overflow-y-auto flex-1 content-start"></div>
+      <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+        <button id="btn-submit-mobile" type="button" class="w-full py-3 rounded-xl bg-neu-800 text-white font-bold text-sm">Nộp bài &amp; Chấm điểm</button>
+        <button id="btn-exit-mobile" type="button" class="w-full py-2 rounded-xl text-xs font-semibold text-rose-600 bg-rose-50 dark:bg-rose-950/30">Thoát về trang chủ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL XÁC NHẬN NỘP BÀI / THOÁT ===================== -->
+  <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-md w-full p-6 fade-in">
+      <h3 id="modal-confirm-title" class="text-lg font-extrabold text-slate-900 dark:text-white">Xác nhận</h3>
+      <p id="modal-confirm-msg" class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-2.5 mt-6">
+        <button id="btn-modal-cancel" type="button" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition">Hủy bỏ</button>
+        <button id="btn-modal-ok" type="button" class="px-5 py-2 rounded-xl bg-neu-800 hover:bg-neu-700 text-white text-sm font-bold shadow-sm transition">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL BẢNG CÔNG THỨC NHANH ===================== -->
+  <div id="modal-formula" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-900/60 backdrop-blur-xs">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-3xl w-full max-h-[85vh] flex flex-col fade-in">
+      <div class="flex items-center justify-between p-5 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <h3 class="text-lg font-extrabold text-neu-900 dark:text-white">Tờ Công Thức Tra Cứu Nhanh (Ch.1 – Ch.4)</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Dùng để ôn tập và kiểm tra lại ký hiệu</p>
+        </div>
+        <button id="btn-close-formula" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4 text-sm leading-relaxed">
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+          <div class="font-bold text-neu-800 dark:text-blue-400 mb-1">Chương 1: Tổng quan</div>
+          <ul class="list-disc pl-5 space-y-1 text-slate-700 dark:text-slate-200">
+            <li><b>Thực chứng</b>: mô tả khách quan (là, sẽ, làm tăng/giảm). <b>Chuẩn tắc</b>: khuyến nghị chủ quan (nên, cần phải).</li>
+            <li><b>Chi phí cơ hội (<span class="math-var">OC</span>)</b> = Chi phí hiện (tăng thêm) + Chi phí ẩn (cơ hội tốt nhất bị bỏ lỡ).</li>
+            <li><b>Nguyên tắc cận biên</b>: Tối đa hóa lợi ích ròng tại <span class="math-var">MB = MC</span>.</li>
+            <li><b>Lợi thế so sánh</b>: Ai có chi phí cơ hội sản xuất mặt hàng đó thấp hơn thì chuyên môn hóa và xuất khẩu mặt hàng đó.</li>
+          </ul>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+          <div class="font-bold text-neu-800 dark:text-blue-400 mb-1">Chương 2: Cung – Cầu, Co giãn &amp; Thuế</div>
+          <ul class="list-disc pl-5 space-y-1 text-slate-700 dark:text-slate-200">
+            <li><b>Co giãn cầu theo giá</b>: <span class="math-var">E<sub>P</sub><sup>D</sup></span> = (<i>dQ<sub>D</sub>/dP</i>) × (<i>P/Q<sub>D</sub></i>). Nếu |<i>E</i>| &gt; 1: <i>P</i> &amp; <i>TR</i> ngược chiều; |<i>E</i>| &lt; 1: thuận chiều; |<i>E</i>| = 1: <i>TR<sub>max</sub></i>.</li>
+            <li><b>Co giãn chéo</b>: &gt; 0 thay thế; &lt; 0 bổ sung. <b>Co giãn thu nhập</b>: &gt; 1 xa xỉ; 0–1 thiết yếu; &lt; 0 cấp thấp.</li>
+            <li><b>Giá trần</b> hiệu lực khi <i>P</i><sub>trần</sub> &lt; <i>P<sub>E</sub></i> (thiếu hụt). <b>Giá sàn</b> hiệu lực khi <i>P</i><sub>sàn</sub> &gt; <i>P<sub>E</sub></i> (dư thừa).</li>
+            <li><b>Thuế đơn vị (<i>t</i>)</b>: <i>P<sub>D</sub> − P<sub>S</sub> = t</i>. Đánh vào người mua hay bán kết quả giống nhau; bên kém co giãn chịu thuế nhiều hơn.</li>
+          </ul>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+          <div class="font-bold text-neu-800 dark:text-blue-400 mb-1">Chương 3: Phúc lợi &amp; Thương mại quốc tế</div>
+          <ul class="list-disc pl-5 space-y-1 text-slate-700 dark:text-slate-200">
+            <li><b>Phần mất không thuế</b>: <i>DWL</i> = ½ × <i>t</i> × (<i>Q<sub>E</sub> − Q<sub>t</sub></i>). Tăng thuế lên <i>k</i> lần ⇒ <i>DWL</i> tăng <i>k</i><sup>2</sup> lần.</li>
+            <li><b>Phần mất không trợ cấp</b>: <i>DWL</i> = ½ × <i>s</i> × (<i>Q<sub>s</sub> − Q<sub>E</sub></i>), với <i>P<sub>S</sub> − P<sub>D</sub> = s</i>.</li>
+            <li><b>Thương mại quốc tế</b>: <i>P<sub>E</sub> &lt; P<sub>W</sub></i> ⇒ Xuất khẩu; <i>P<sub>E</sub> &gt; P<sub>W</sub></i> ⇒ Nhập khẩu.</li>
+          </ul>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+          <div class="font-bold text-neu-800 dark:text-blue-400 mb-1">Chương 4: Chi phí &amp; Cấu trúc thị trường</div>
+          <ul class="list-disc pl-5 space-y-1 text-slate-700 dark:text-slate-200">
+            <li><b>Năng suất</b>: <i>AP<sub>L</sub> = Q/L</i>; <i>MP<sub>L</sub> = ΔQ/ΔL = Q'<sub>L</sub></i>. Cắt nhau tại <i>AP<sub>L max</sub></i>.</li>
+            <li><b>Chi phí</b>: <i>TC = FC + VC</i>; <i>ATC = AFC + AVC</i>; <i>MC = TC'<sub>Q</sub> = VC'<sub>Q</sub></i>. Đường <i>MC</i> cắt đáy <i>AVC</i> và <i>ATC</i>.</li>
+            <li><b>Hãng CTHH</b>: <i>P = MR = MC</i>. Hòa vốn: <i>P = ATC<sub>min</sub></i>. Đóng cửa: <i>P &lt; AVC<sub>min</sub></i>. <i>PS = TR − VC = Π + FC</i>.</li>
+            <li><b>Độc quyền bán</b>: Cầu <i>P = a − bQ</i> ⇒ <i>MR = a − 2bQ</i>. Tối ưu <i>MR = MC</i>. Hệ số Lerner: <i>L = (P − MC)/P = −1/E<sub>P</sub><sup>D</sup></i>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL MÁY TÍNH MINI ===================== -->
+  <div id="modal-calc" class="fixed bottom-4 right-4 z-50 hidden w-72 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden fade-in">
+    <div class="flex items-center justify-between px-4 py-2.5 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">
+      <span class="text-xs font-bold text-slate-700 dark:text-slate-200">Máy tính nhanh</span>
+      <button id="btn-close-calc" type="button" class="text-slate-500 hover:text-slate-800 dark:hover:text-white text-sm font-bold px-1">✕</button>
+    </div>
+    <div class="p-3 space-y-2">
+      <input id="calc-display" type="text" readonly value="0" class="w-full px-3 py-2.5 text-right font-mono text-xl font-bold rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none" />
+      <div class="grid grid-cols-4 gap-1.5 text-sm font-bold">
+        <button type="button" data-calc="C" class="calc-btn col-span-2 py-2.5 rounded-xl bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-200">AC</button>
+        <button type="button" data-calc="DEL" class="calc-btn py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800">⌫</button>
+        <button type="button" data-calc="/" class="calc-btn py-2.5 rounded-xl bg-blue-100 dark:bg-blue-900/50 text-neu-800 dark:text-blue-200">÷</button>
+        <button type="button" data-calc="7" class="calc-btn py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">7</button>
+        <button type="button" data-calc="8" class="calc-btn py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">8</button>
+        <button type="button" data-calc="9" class="calc-btn py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">9</button>
+        <button type="button" data-calc="*" class="calc-btn py-2.5 rounded-xl bg-blue-100 dark:bg-blue-900/50 text-neu-800 dark:text-blue-200">×</button>
+        <button type="button" data-calc="4" class="calc-btn py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">4</button>
+        <button type="button" data-calc="5" class="calc-btn py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">5</button>
+        <button type="button" data-calc="6" class="calc-btn py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">6</button>
+        <button type="button" data-calc="-" class="calc-btn py-2.5 rounded-xl bg-blue-100 dark:bg-blue-900/50 text-neu-800 dark:text-blue-200">−</button>
+        <button type="button" data-calc="1" class="calc-btn py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">1</button>
+        <button type="button" data-calc="2" class="calc-btn py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">2</button>
+        <button type="button" data-calc="3" class="calc-btn py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">3</button>
+        <button type="button" data-calc="+" class="calc-btn py-2.5 rounded-xl bg-blue-100 dark:bg-blue-900/50 text-neu-800 dark:text-blue-200">+</button>
+        <button type="button" data-calc="0" class="calc-btn col-span-2 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">0</button>
+        <button type="button" data-calc="." class="calc-btn py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">.</button>
+        <button type="button" data-calc="=" class="calc-btn py-2.5 rounded-xl bg-neu-800 text-white hover:bg-neu-700">=</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== THÔNG BÁO TOAST NHỎ ===================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-semibold shadow-xl"></div>
+
+  <!-- ===================== MÃ JAVASCRIPT TOÀN BỘ NGÂN HÀNG 80 CÂU & LOGIC ===================== -->
+  <script>
+    /**
+     * NGÂN HÀNG 80 CÂU HỎI CHUẨN CẤU TRÚC THI KẾT THÚC HỌC PHẦN KINH TẾ VI MÔ 1 - NEU
+     * - Chương 1: 10 câu (Tổng quan kinh tế học, PPF, OC, Lợi thế so sánh)
+     * - Chương 2: 24 câu (Cung - Cầu, Co giãn, Chính sách Chính phủ)
+     * - Chương 3: 14 câu (Thị trường & Phúc lợi, DWL, Thương mại quốc tế)
+     * - Chương 4: 32 câu (Sản xuất, Chi phí, 4 Cấu trúc thị trường)
+     * Tất cả các bài tập tính toán đều đã được kiểm chứng số liệu chính xác 100%.
+     */
+    const QUESTION_BANK = [
+      // ==================== CHƯƠNG 1: TỔNG QUAN KINH TẾ HỌC (10 câu) ====================
+      {
+        id: 1, ch: 1, type: "Bẫy đề thi",
+        q: "Phát biểu nào sau đây thuộc phạm vi nghiên cứu của <b>kinh tế học thực chứng</b>?",
+        options: [
+          "Chính phủ nên tăng lương tối thiểu để đảm bảo đời sống cho công nhân.",
+          "Ngân hàng Nhà nước cần kiểm soát lạm phát dưới 4% mỗi năm.",
+          "Khi thuế đánh vào thuốc lá tăng 20%, lượng tiêu thụ thuốc lá sẽ giảm khoảng 8%.",
+          "Hệ thống y tế công lập phải được miễn phí hoàn toàn cho người dân."
+        ],
+        ans: 2,
+        exp: "<b>Kinh tế học thực chứng</b> mô tả khách quan mối quan hệ nhân quả và có thể kiểm chứng được bằng số liệu thực tế (từ khóa: <i>là, sẽ, làm tăng/giảm</i>). Ba phương án còn lại chứa từ khóa khuyến nghị chủ quan (<i>nên, cần, phải</i>) nên thuộc kinh tế học chuẩn tắc."
+      },
+      {
+        id: 2, ch: 1, type: "Bẫy đề thi",
+        q: "Phát biểu nào sau đây thuộc <b>kinh tế học chuẩn tắc</b>?",
+        options: [
+          "Nếu giá thịt gà giảm, lượng cầu đối với thịt gà sẽ tăng lên.",
+          "Việt Nam nên giảm dần sự phụ thuộc vào xuất khẩu nguyên liệu thô.",
+          "Tỷ lệ thất nghiệp của thanh niên trong quý 3 tăng thêm 0,2%.",
+          "Khi thu nhập người dân tăng, cầu đối với hàng hóa thứ cấp sẽ giảm."
+        ],
+        ans: 1,
+        exp: "Mẹo nhận diện nhanh: từ khóa <b>\"nên\"</b> thể hiện đánh giá giá trị chủ quan và khuyến nghị chính sách, không thể kiểm chứng đúng/sai bằng số liệu thực tế → thuộc <b>kinh tế học chuẩn tắc</b>."
+      },
+      {
+        id: 3, ch: 1, type: "Lý thuyết",
+        q: "Nguyên nhân gốc rễ buộc mọi xã hội phải giải quyết ba vấn đề kinh tế cơ bản (<i>Sản xuất cái gì? Sản xuất như thế nào? Sản xuất cho ai?</i>) là:",
+        options: [
+          "Sự khan hiếm của các nguồn lực so với nhu cầu vô hạn của con người.",
+          "Sự yếu kém trong quản lý vĩ mô của các chính phủ.",
+          "Sự phân phối thu nhập không công bằng giữa các tầng lớp dân cư.",
+          "Tốc độ phát triển công nghệ chưa đủ nhanh để thay thế lao động."
+        ],
+        ans: 0,
+        exp: "Kinh tế học nghiên cứu cách xã hội phân bổ các <b>nguồn lực khan hiếm</b> để thỏa mãn <b>nhu cầu vô hạn</b> của con người."
+      },
+      {
+        id: 4, ch: 1, type: "Tính toán",
+        q: "An chi <b>5 triệu đồng</b> mua vé máy bay và đặt khách sạn cho chuyến du lịch 5 ngày. Nếu ở nhà không đi du lịch, An đi thực tập kiếm được <b>400.000 đồng/ngày</b> và không phải tốn khoản 5 triệu đồng kia. Chi phí ăn uống trong 5 ngày dù ở nhà hay đi du lịch đều là <b>1 triệu đồng</b>. Chi phí cơ hội của chuyến du lịch là:",
+        options: [
+          "5 triệu đồng.",
+          "6 triệu đồng.",
+          "7 triệu đồng.",
+          "8 triệu đồng."
+        ],
+        ans: 2,
+        exp: "<b>Công thức chi phí cơ hội toàn phần:</b> OC = Chi phí hiện tăng thêm + Chi phí ẩn bị bỏ lỡ = 5 triệu + (5 × 0,4 triệu) = <b>7 triệu đồng</b>.<br/><i>Lưu ý bẫy:</i> Tiền ăn 1 triệu đồng phát sinh giống hệt nhau dù chọn phương án nào nên <b>không</b> được tính vào chi phí cơ hội của việc đi du lịch."
+      },
+      {
+        id: 5, ch: 1, type: "Bẫy đề thi",
+        q: "Khoản nào sau đây <b>KHÔNG</b> được tính vào chi phí cơ hội của việc theo học đại học 4 năm toàn thời gian?",
+        options: [
+          "Học phí và lệ phí phải đóng hàng học kỳ.",
+          "Thu nhập cao nhất mà sinh viên bị bỏ lỡ do không đi làm toàn thời gian.",
+          "Chi phí mua giáo trình và tài liệu phục vụ học tập.",
+          "Chi phí ăn uống, sinh hoạt cơ bản tương đương như khi đi làm."
+        ],
+        ans: 3,
+        exp: "Các chi phí sinh hoạt, ăn ở thiết yếu mà dù đi học hay đi làm bạn đều phải chi trả với mức tương đương <b>không phải</b> là chi phí cơ hội của việc đi học đại học."
+      },
+      {
+        id: 6, ch: 1, type: "Bẫy đề thi",
+        q: "Một sinh viên nhận thấy việc học thêm 1 giờ nữa đem lại lợi ích cận biên <i>MB</i> = 3 điểm cộng quy đổi, trong khi chi phí cận biên (giá trị nghỉ ngơi/ngủ bị hy sinh) là <i>MC</i> = 5 điểm cộng quy đổi. Để tối đa hóa lợi ích ròng, sinh viên lý trí nên:",
+        options: [
+          "Tiếp tục học thêm vì lợi ích cận biên vẫn dương (<i>MB</i> &gt; 0).",
+          "Giảm thời gian học (dừng lại sớm hơn) cho đến khi <i>MB</i> = <i>MC</i>.",
+          "Giữ nguyên mức thời gian học đó vì tổng lợi ích đã tối đa.",
+          "Học gấp đôi thời gian để kéo <i>MB</i> vượt lên trên <i>MC</i>."
+        ],
+        ans: 1,
+        exp: "Theo nguyên tắc phân tích cận biên, chủ thể chỉ tối đa hóa lợi ích ròng tại <b><i>MB = MC</i></b>. Khi <i>MB &lt; MC</i> (3 &lt; 5), giờ học thêm đó làm lợi ích ròng bị âm (−2), nên cần <b>giảm mức hoạt động</b>."
+      },
+      {
+        id: 7, ch: 1, type: "Lý thuyết",
+        q: "Phát biểu nào sau đây là <b>ĐÚNG</b> về đường giới hạn khả năng sản xuất (<i>PPF</i>)?",
+        options: [
+          "Những điểm nằm phía bên trong đường <i>PPF</i> biểu thị trạng thái phân bổ hiệu quả.",
+          "Điểm nằm phía ngoài đường <i>PPF</i> luôn đạt được nếu tăng giờ làm việc tạm thời.",
+          "Đường <i>PPF</i> dịch chuyển ra phía ngoài khi có tiến bộ công nghệ hoặc tăng nguồn lực.",
+          "Đường <i>PPF</i> luôn có dạng đường cong lõm vì chi phí cơ hội luôn không đổi."
+        ],
+        ans: 2,
+        exp: "Điểm <b>trên</b> PPF mới là hiệu quả; điểm <b>trong</b> PPF là lãng phí nguồn lực; điểm <b>ngoài</b> PPF không thể đạt được với nguồn lực hiện tại. Đường PPF dịch chuyển ra ngoài khi nền kinh tế có tăng trưởng nguồn lực hoặc tiến bộ công nghệ."
+      },
+      {
+        id: 8, ch: 1, type: "Bẫy đề thi",
+        q: "Khi đường giới hạn khả năng sản xuất (<i>PPF</i>) của một quốc gia là một <b>đường thẳng dốc xuống</b>, điều đó hàm ý gì?",
+        options: [
+          "Chi phí cơ hội tăng dần khi chuyển dịch nguồn lực.",
+          "Chi phí cơ hội giảm dần nhờ chuyên môn hóa lao động.",
+          "Chi phí cơ hội không đổi ở mọi mức sản lượng của hai hàng hóa.",
+          "Các nguồn lực sản xuất hoàn toàn không thể thay thế cho nhau."
+        ],
+        ans: 2,
+        exp: "Độ dốc của đường PPF chính là chi phí cơ hội. Đường PPF <b>cong lõm</b> ⇒ chi phí cơ hội tăng dần; đường PPF <b>thẳng</b> ⇒ độ dốc không đổi ⇒ <b>chi phí cơ hội không đổi</b>."
+      },
+      {
+        id: 9, ch: 1, type: "Tính toán",
+        q: "Cho bảng số giờ lao động cần thiết để sản xuất <b>1 đơn vị sản phẩm</b> tại hai quốc gia:<table class='exam-table'><thead><tr><th>Quốc gia</th><th>1 tấn gạo</th><th>1 tấn thép</th></tr></thead><tbody><tr><td><b>Nước X</b></td><td>2 giờ</td><td>6 giờ</td></tr><tr><td><b>Nước Y</b></td><td>3 giờ</td><td>12 giờ</td></tr></tbody></table>Nhận định nào sau đây là <b>CHÍNH XÁC</b>?",
+        options: [
+          "Nước X có lợi thế so sánh ở cả hai mặt hàng nên không cần thương mại với Y.",
+          "Nước X có lợi thế tuyệt đối ở cả hai mặt hàng, nhưng nước Y có lợi thế so sánh về gạo.",
+          "Nước X nên chuyên môn hóa sản xuất gạo và nước Y nên sản xuất thép.",
+          "Chi phí cơ hội để sản xuất 1 tấn gạo của nước X thấp hơn nước Y."
+        ],
+        ans: 1,
+        exp: "<b>Quy đổi chi phí cơ hội (dạng đầu vào):</b><br/>• Nước X: OC(1 gạo) = 2/6 = 1/3 thép ≈ 0,33; OC(1 thép) = 6/2 = 3 gạo.<br/>• Nước Y: OC(1 gạo) = 3/12 = 1/4 thép = 0,25; OC(1 thép) = 12/3 = 4 gạo.<br/>→ X có lợi thế <b>tuyệt đối</b> cả 2 mặt hàng (tốn ít giờ hơn), nhưng <b>Y có lợi thế so sánh về gạo</b> (0,25 &lt; 0,33) và <b>X có lợi thế so sánh về thép</b> (3 &lt; 4)."
+      },
+      {
+        id: 10, ch: 1, type: "Tính toán",
+        q: "Trong 1 ngày làm việc, Lan có thể làm được <b>8 chiếc bánh</b> hoặc <b>4 cốc trà</b>; Minh có thể làm được <b>6 chiếc bánh</b> hoặc <b>6 cốc trà</b>. Theo lý thuyết lợi thế so sánh, hai bạn nên phân công thế nào?",
+        options: [
+          "Lan nên chuyên làm bánh và Minh nên chuyên pha trà.",
+          "Lan nên chuyên pha trà và Minh nên chuyên làm bánh.",
+          "Lan làm cả bánh và trà vì Lan có năng suất làm bánh cao hơn.",
+          "Không thể thu được lợi ích từ trao đổi giữa Lan và Minh."
+        ],
+        ans: 0,
+        exp: "<b>Quy đổi chi phí cơ hội (dạng đầu ra):</b><br/>• Lan: OC(1 bánh) = 4/8 = 0,5 trà; OC(1 trà) = 8/4 = 2 bánh.<br/>• Minh: OC(1 bánh) = 6/6 = 1 trà; OC(1 trà) = 6/6 = 1 bánh.<br/>→ Lan có chi phí cơ hội làm <b>bánh</b> thấp hơn (0,5 &lt; 1); Minh có chi phí cơ hội pha <b>trà</b> thấp hơn (1 &lt; 2)."
+      },
+
+      // ==================== CHƯƠNG 2: CUNG – CẦU, CO GIÃN & CHÍNH SÁCH (24 câu) ====================
+      {
+        id: 11, ch: 2, type: "Bẫy đề thi",
+        q: "Giá cà phê hạt trên thị trường giảm mạnh do thời tiết thuận lợi được mùa, khiến người tiêu dùng mua uống nhiều hơn. Trên đồ thị thị trường cà phê, hiện tượng này được biểu diễn bằng:",
+        options: [
+          "Đường cầu dịch chuyển sang phải và đường cung giữ nguyên.",
+          "Sự vận động dọc theo đường cầu xuống phía dưới do đường cung dịch chuyển sang phải.",
+          "Cả đường cung và đường cầu đều dịch chuyển sang phải.",
+          "Đường cầu dịch chuyển sang trái vì giá cà phê giảm."
+        ],
+        ans: 1,
+        exp: "Thời tiết thuận lợi được mùa là yếu tố làm <b>đường cung dịch chuyển sang phải</b> ⇒ giá cân bằng giảm ⇒ gây ra <b>vận động dọc theo đường cầu</b> (tăng <i>lượng cầu</i>, không phải dịch chuyển đường cầu)."
+      },
+      {
+        id: 12, ch: 2, type: "Bẫy đề thi",
+        q: "Yếu tố nào sau đây <b>KHÔNG</b> làm dịch chuyển đường cầu đối với xe ô tô điện?",
+        options: [
+          "Giá xăng dầu trên thị trường tăng mạnh.",
+          "Thu nhập bình quân của người dân tăng lên.",
+          "Giá bán của chính xe ô tô điện giảm mạnh.",
+          "Chính phủ trợ cấp tiền mặt cho người mua xe ô tô điện."
+        ],
+        ans: 2,
+        exp: "Mọi yếu tố ngoài giá làm <b>dịch chuyển</b> toàn bộ đường cầu. Riêng <b>giá của chính hàng hóa đó</b> thay đổi chỉ gây ra <b>vận động dọc</b> (thay đổi lượng cầu)."
+      },
+      {
+        id: 13, ch: 2, type: "Lý thuyết",
+        q: "Khi thu nhập bình quân của người tiêu dùng tăng lên làm cho đường cầu đối với mì gói ăn liền giá rẻ dịch chuyển sang bên trái, mì gói ăn liền giá rẻ được phân loại là:",
+        options: [
+          "Hàng hóa thông thường.",
+          "Hàng hóa thứ cấp (cấp thấp).",
+          "Hàng hóa xa xỉ.",
+          "Hàng hóa thiết yếu."
+        ],
+        ans: 1,
+        exp: "Thu nhập <i>I</i> ↑ ⇒ Cầu <i>D</i> ↓ là định nghĩa của <b>hàng hóa thứ cấp (cấp thấp)</b>."
+      },
+      {
+        id: 14, ch: 2, type: "Bẫy đề thi",
+        q: "Giá máy in giảm mạnh làm cho nhu cầu mua mực in chính hãng tăng lên (các yếu tố khác không đổi). Điều này cho thấy máy in và mực in là:",
+        options: [
+          "Hai hàng hóa thay thế cho nhau.",
+          "Hai hàng hóa độc lập với nhau.",
+          "Hai hàng hóa bổ sung cho nhau.",
+          "Hai hàng hóa thứ cấp."
+        ],
+        ans: 2,
+        exp: "<i>P<sub>X</sub></i> ↓ ⇒ <i>D<sub>Y</sub></i> ↑ (hoặc <i>P<sub>X</sub></i> ↑ ⇒ <i>D<sub>Y</sub></i> ↓): giá hàng hóa này và cầu hàng hóa kia biến động ngược chiều nhau → <b>hai hàng hóa bổ sung</b> (dùng kèm với nhau)."
+      },
+      {
+        id: 15, ch: 2, type: "Lý thuyết",
+        q: "Sự kiện nào sau đây làm <b>đường cung</b> đối với điện thoại thông minh dịch chuyển sang bên trái?",
+        options: [
+          "Giá chip bán dẫn và linh kiện đầu vào tăng mạnh.",
+          "Công nghệ lắp ráp tự động mới giúp tăng năng suất gấp đôi.",
+          "Số lượng doanh nghiệp sản xuất điện thoại mới gia nhập thị trường.",
+          "Giá bán điện thoại thông minh trên thị trường giảm xuống."
+        ],
+        ans: 0,
+        exp: "Giá yếu tố đầu vào tăng làm tăng chi phí sản xuất ⇒ giảm cung ⇒ <b>đường cung dịch chuyển sang trái</b>. Cải tiến công nghệ và tăng số người bán làm dịch phải; giá chính sản phẩm giảm gây vận động dọc."
+      },
+      {
+        id: 16, ch: 2, type: "Tính toán",
+        q: "Thị trường sản phẩm A có hàm cầu <i>Q<sub>D</sub></i> = 150 − 3<i>P</i> và hàm cung <i>Q<sub>S</sub></i> = 2<i>P</i> − 50. Giá và sản lượng cân bằng của thị trường là:",
+        options: [
+          "<i>P<sub>E</sub></i> = 30 và <i>Q<sub>E</sub></i> = 60.",
+          "<i>P<sub>E</sub></i> = 40 và <i>Q<sub>E</sub></i> = 30.",
+          "<i>P<sub>E</sub></i> = 50 và <i>Q<sub>E</sub></i> = 50.",
+          "<i>P<sub>E</sub></i> = 20 và <i>Q<sub>E</sub></i> = 90."
+        ],
+        ans: 1,
+        exp: "Cân bằng khi <i>Q<sub>D</sub> = Q<sub>S</sub></i>: 150 − 3<i>P</i> = 2<i>P</i> − 50 ⇔ 5<i>P</i> = 200 ⇒ <b><i>P<sub>E</sub></i> = 40</b>. Thay vào hàm cầu: <b><i>Q<sub>E</sub></i> = 150 − 3(40) = 30</b>."
+      },
+      {
+        id: 17, ch: 2, type: "Tính toán",
+        q: "Cho hàm cầu ngược <i>P</i> = 120 − 0,5<i>Q<sub>D</sub></i> và hàm cung ngược <i>P</i> = 20 + 0,5<i>Q<sub>S</sub></i>. Trạng thái cân bằng của thị trường là:",
+        options: [
+          "<i>P<sub>E</sub></i> = 60 và <i>Q<sub>E</sub></i> = 120.",
+          "<i>P<sub>E</sub></i> = 70 và <i>Q<sub>E</sub></i> = 100.",
+          "<i>P<sub>E</sub></i> = 80 và <i>Q<sub>E</sub></i> = 80.",
+          "<i>P<sub>E</sub></i> = 50 và <i>Q<sub>E</sub></i> = 60."
+        ],
+        ans: 1,
+        exp: "Giải phương trình cân bằng: 120 − 0,5<i>Q</i> = 20 + 0,5<i>Q</i> ⇔ <b><i>Q<sub>E</sub></i> = 100</b> ⇒ <b><i>P<sub>E</sub></i> = 120 − 0,5(100) = 70</b>."
+      },
+      {
+        id: 18, ch: 2, type: "Bẫy đề thi",
+        q: "Thị trường có hàm cầu <i>Q<sub>D</sub></i> = 100 − 2<i>P</i> và hàm cung <i>Q<sub>S</sub></i> = 3<i>P</i> − 50. Tại mức giá <b><i>P</i> = 35</b>, thị trường sẽ xảy ra trạng thái nào?",
+        options: [
+          "Thiếu hụt 25 đơn vị sản phẩm, sức ép làm tăng giá.",
+          "Dư thừa 25 đơn vị sản phẩm, sức ép làm giảm giá.",
+          "Dư thừa 55 đơn vị sản phẩm, sức ép làm giảm giá.",
+          "Thị trường đạt trạng thái cân bằng."
+        ],
+        ans: 1,
+        exp: "Tại <i>P</i> = 35: <i>Q<sub>D</sub></i> = 100 − 2(35) = 30; <i>Q<sub>S</sub></i> = 3(35) − 50 = 55. Vì <i>Q<sub>S</sub> &gt; Q<sub>D</sub></i> nên thị trường <b>dư thừa 55 − 30 = 25 đơn vị</b>, tạo sức ép làm <b>giảm giá</b> về <i>P<sub>E</sub></i> = 30."
+      },
+      {
+        id: 19, ch: 2, type: "Bẫy đề thi",
+        q: "Nếu công nghệ sản xuất được cải tiến (cung tăng) <b>đồng thời</b> thị hiếu người tiêu dùng đối với sản phẩm suy giảm (cầu giảm), giá và sản lượng cân bằng mới sẽ thay đổi ra sao?",
+        options: [
+          "Giá cân bằng chắc chắn giảm, còn sản lượng cân bằng không xác định được.",
+          "Sản lượng cân bằng chắc chắn giảm, còn giá cân bằng không xác định được.",
+          "Cả giá và sản lượng cân bằng đều chắc chắn giảm.",
+          "Giá cân bằng không xác định được, còn sản lượng cân bằng chắc chắn tăng."
+        ],
+        ans: 0,
+        exp: "Cung dịch phải (<i>P</i> ↓, <i>Q</i> ↑) và Cầu dịch trái (<i>P</i> ↓, <i>Q</i> ↓). Cả hai tác động đều kéo giá đi xuống nên <b>giá chắc chắn giảm</b>; còn sản lượng ngược chiều nhau nên <b>không xác định được</b>."
+      },
+      {
+        id: 20, ch: 2, type: "Bẫy đề thi",
+        q: "Mùa hè nắng nóng kỷ lục làm nhu cầu mua điều hòa tăng vọt, đồng thời chi phí đồng và linh kiện nhập khẩu tăng mạnh khiến cung điều hòa giảm. Kết cục trên thị trường điều hòa là:",
+        options: [
+          "Giá cân bằng tăng và sản lượng cân bằng chắc chắn tăng.",
+          "Giá cân bằng chắc chắn tăng, còn sản lượng cân bằng không xác định được.",
+          "Giá cân bằng không xác định được, còn sản lượng cân bằng chắc chắn giảm.",
+          "Cả giá và sản lượng cân bằng đều không xác định được."
+        ],
+        ans: 1,
+        exp: "Cầu tăng (<i>P</i> ↑, <i>Q</i> ↑) và Cung giảm (<i>P</i> ↑, <i>Q</i> ↓). Vì cùng đẩy giá lên nên <b><i>P<sub>E</sub></i> chắc chắn tăng</b>, còn <b><i>Q<sub>E</sub></i> không xác định được</b> (tùy biên nào dịch chuyển mạnh hơn)."
+      },
+      {
+        id: 21, ch: 2, type: "Tính toán",
+        q: "Cho hàm cầu tuyến tính <i>Q<sub>D</sub></i> = 120 − 4<i>P</i>. Tại mức giá <b><i>P</i> = 10</b>, hệ số co giãn của cầu theo giá (<i>E<sub>P</sub><sup>D</sup></i>) bằng bao nhiêu?",
+        options: [
+          "−2,0.",
+          "−1,0.",
+          "−0,5.",
+          "−0,25."
+        ],
+        ans: 2,
+        exp: "Tại <i>P</i> = 10 ⇒ <i>Q<sub>D</sub></i> = 120 − 40 = 80. Đạo hàm <i>dQ<sub>D</sub>/dP</i> = −4.<br/>Công thức co giãn điểm: <i>E<sub>P</sub><sup>D</sup></i> = −4 × (10 / 80) = <b>−0,5</b> (cầu không co giãn)."
+      },
+      {
+        id: 22, ch: 2, type: "Tính toán",
+        q: "Cho đường cầu tuyến tính <i>P</i> = 80 − 2<i>Q</i>. Cầu có độ co giãn đơn vị (|<i>E<sub>P</sub><sup>D</sup></i>| = 1) và tổng doanh thu đạt cực đại tại mức sản lượng và giá nào?",
+        options: [
+          "<i>Q</i> = 10 và <i>P</i> = 60.",
+          "<i>Q</i> = 20 và <i>P</i> = 40.",
+          "<i>Q</i> = 30 và <i>P</i> = 20.",
+          "<i>Q</i> = 40 và <i>P</i> = 0."
+        ],
+        ans: 1,
+        exp: "<b>Mẹo giải nhanh 3 giây:</b> Trên đường cầu tuyến tính <i>P = a − bQ</i>, điểm co giãn đơn vị luôn là <b>trung điểm</b>: <i>P</i> = <i>a</i>/2 = 40 và <i>Q</i> = <i>a</i>/(2<i>b</i>) = 80/4 = <b>20</b>."
+      },
+      {
+        id: 23, ch: 2, type: "Tính toán",
+        q: "Giả sử cầu đối với một mặt hàng có |<i>E<sub>P</sub><sup>D</sup></i>| = 1,5. Nếu doanh nghiệp quyết định <b>tăng giá thêm 10%</b> thì lượng cầu và tổng doanh thu (<i>TR</i>) sẽ thay đổi như thế nào?",
+        options: [
+          "Lượng cầu giảm 15% và tổng doanh thu giảm.",
+          "Lượng cầu giảm 15% và tổng doanh thu tăng.",
+          "Lượng cầu giảm 6,7% và tổng doanh thu tăng.",
+          "Lượng cầu tăng 15% và tổng doanh thu tăng."
+        ],
+        ans: 0,
+        exp: "%Δ<i>Q</i> = <i>E<sub>P</sub><sup>D</sup></i> × %Δ<i>P</i> = −1,5 × 10% = <b>−15%</b>. Vì cầu co giãn (|<i>E</i>| = 1,5 &gt; 1), giá và tổng doanh thu biến động ngược chiều ⇒ tăng giá làm <b>tổng doanh thu giảm</b>."
+      },
+      {
+        id: 24, ch: 2, type: "Bẫy đề thi",
+        q: "Khi di chuyển từ phía trên xuống phía dưới dọc theo một đường cầu tuyến tính dốc xuống từ trái sang phải:",
+        options: [
+          "Độ dốc giảm dần và |<i>E<sub>P</sub><sup>D</sup></i>| không đổi.",
+          "Cả độ dốc và |<i>E<sub>P</sub><sup>D</sup></i>| đều không đổi.",
+          "Độ dốc không đổi nhưng |<i>E<sub>P</sub><sup>D</sup></i>| giảm dần.",
+          "Độ dốc không đổi nhưng |<i>E<sub>P</sub><sup>D</sup></i>| tăng dần."
+        ],
+        ans: 2,
+        exp: "Đường thẳng có độ dốc không đổi, nhưng công thức điểm có nhân thêm tỷ số <i>P/Q</i>. Càng đi xuống dưới, <i>P</i> càng giảm và <i>Q</i> càng tăng nên <b>|<i>E<sub>P</sub><sup>D</sup></i>| giảm dần</b> (từ ∞ xuống 0)."
+      },
+      {
+        id: 25, ch: 2, type: "Bẫy đề thi",
+        q: "Một rạp chiếu phim nhận thấy tại mức giá vé hiện tại, cầu vé xem phim đang ở miền co giãn theo giá (|<i>E<sub>P</sub><sup>D</sup></i>| &gt; 1). Để tối đa hóa <b>tổng doanh thu bán vé</b> (<i>TR</i>), rạp nên:",
+        options: [
+          "Tăng giá vé vì càng tăng giá tiền thu được mỗi vé càng nhiều.",
+          "Giảm giá vé cho đến khi |<i>E<sub>P</sub><sup>D</sup></i>| = 1.",
+          "Giữ nguyên giá vé hiện tại.",
+          "Giảm giá vé về mức bằng 0."
+        ],
+        ans: 1,
+        exp: "Khi |<i>E<sub>P</sub><sup>D</sup></i>| &gt; 1, <i>P</i> và <i>TR</i> ngược chiều nhau. Do đó rạp cần <b>giảm giá vé</b> để tăng tổng doanh thu và dừng lại tại điểm <i>TR<sub>max</sub></i> ứng với <b>|<i>E<sub>P</sub><sup>D</sup></i>| = 1</b>."
+      },
+      {
+        id: 26, ch: 2, type: "Tính toán",
+        q: "Khi giá bơ tăng 20% làm cho lượng cầu đối với bơ thực vật tăng 10% (các yếu tố khác không đổi). Hệ số co giãn chéo của cầu theo giá bằng bao nhiêu và hai hàng hóa có quan hệ gì?",
+        options: [
+          "+0,5 và là hai hàng hóa thay thế.",
+          "−0,5 và là hai hàng hóa bổ sung.",
+          "+2,0 và là hai hàng hóa thay thế.",
+          "−2,0 và là hai hàng hóa độc lập."
+        ],
+        ans: 0,
+        exp: "<i>E<sub>XY</sub><sup>D</sup></i> = %Δ<i>Q<sub>Y</sub></i> / %Δ<i>P<sub>X</sub></i> = (+10%) / (+20%) = <b>+0,5</b>. Vì dấu dương (&gt; 0) nên đây là hai <b>hàng hóa thay thế</b>."
+      },
+      {
+        id: 27, ch: 2, type: "Tính toán",
+        q: "Thu nhập bình quân tăng từ 10 triệu lên 12 triệu đồng/tháng (+20%) làm lượng cầu hàng hóa Z tăng từ 50 lên 65 đơn vị (+30%). Hàng hóa Z thuộc nhóm nào?",
+        options: [
+          "Hàng hóa thứ cấp (cấp thấp).",
+          "Hàng hóa thiết yếu.",
+          "Hàng hóa xa xỉ.",
+          "Hàng hóa độc lập."
+        ],
+        ans: 2,
+        exp: "<i>E<sub>I</sub><sup>D</sup></i> = %Δ<i>Q</i> / %Δ<i>I</i> = 30% / 20% = <b>+1,5 &gt; 1</b>. Vì hệ số co giãn theo thu nhập lớn hơn 1 nên Z là <b>hàng hóa xa xỉ</b>."
+      },
+      {
+        id: 28, ch: 2, type: "Tính toán",
+        q: "Cho hàm cung tuyến tính <i>Q<sub>S</sub></i> = 3<i>P</i> − 15. Tại mức giá <b><i>P</i> = 10</b>, hệ số co giãn của cung theo giá (<i>E<sub>P</sub><sup>S</sup></i>) là:",
+        options: [
+          "0,5 (cung không co giãn).",
+          "1,0 (co giãn đơn vị).",
+          "2,0 (cung co giãn).",
+          "3,0 (cung co giãn)."
+        ],
+        ans: 2,
+        exp: "Tại <i>P</i> = 10 ⇒ <i>Q<sub>S</sub></i> = 3(10) − 15 = 15. Đạo hàm <i>dQ<sub>S</sub>/dP</i> = 3.<br/><i>E<sub>P</sub><sup>S</sup></i> = 3 × (10 / 15) = <b>2,0</b> (&gt; 1 → cung co giãn)."
+      },
+      {
+        id: 29, ch: 2, type: "Tính toán",
+        q: "Thị trường có hàm cầu <i>Q<sub>D</sub></i> = 90 − 2<i>P</i> và hàm cung <i>Q<sub>S</sub></i> = <i>P</i>. Nếu Chính phủ quy định mức <b>giá trần <i>P</i><sub>trần</sub> = 20</b>, thị trường sẽ xảy ra trạng thái gì?",
+        options: [
+          "Giá trần không có hiệu lực.",
+          "Dư thừa 30 đơn vị sản phẩm.",
+          "Thiếu hụt 30 đơn vị sản phẩm.",
+          "Thiếu hụt 20 đơn vị sản phẩm."
+        ],
+        ans: 2,
+        exp: "Giá cân bằng: 90 − 2<i>P</i> = <i>P</i> ⇒ <i>P<sub>E</sub></i> = 30. Vì <i>P</i><sub>trần</sub> = 20 &lt; 30 nên giá trần <b>có hiệu lực</b>.<br/>Tại <i>P</i> = 20: <i>Q<sub>D</sub></i> = 50; <i>Q<sub>S</sub></i> = 20 ⇒ <b>Thiếu hụt 50 − 20 = 30 đơn vị</b>."
+      },
+      {
+        id: 30, ch: 2, type: "Bẫy đề thi",
+        q: "Với thị trường ở câu trên (<i>Q<sub>D</sub></i> = 90 − 2<i>P</i> và <i>Q<sub>S</sub></i> = <i>P</i>), nếu Chính phủ quy định mức <b>giá trần <i>P</i><sub>trần</sub> = 40</b>, kết cục sẽ là:",
+        options: [
+          "Dư thừa 30 đơn vị sản phẩm.",
+          "Thiếu hụt 30 đơn vị sản phẩm.",
+          "Giá trần không có hiệu lực, thị trường vẫn cân bằng tại <i>P</i> = 30 và <i>Q</i> = 30.",
+          "Sản lượng giao dịch tăng lên 40 đơn vị."
+        ],
+        ans: 2,
+        exp: "<b>Bẫy kinh điển NEU:</b> Giá trần là mức giá tối đa được phép bán. Vì <i>P</i><sub>trần</sub> = 40 <b>cao hơn</b> giá cân bằng <i>P<sub>E</sub></i> = 30 nên nó hoàn toàn <b>không có hiệu lực</b> (thị trường vẫn tự do giao dịch tại <i>P<sub>E</sub></i> = 30, <i>Q<sub>E</sub></i> = 30)."
+      },
+      {
+        id: 31, ch: 2, type: "Tính toán",
+        q: "Cho hàm cầu <i>P</i> = 100 − <i>Q<sub>D</sub></i> và hàm cung <i>P</i> = 20 + <i>Q<sub>S</sub></i>. Nếu Chính phủ áp dụng mức <b>giá sàn <i>P</i><sub>sàn</sub> = 70</b>, thị trường sẽ:",
+        options: [
+          "Dư thừa 20 đơn vị sản phẩm.",
+          "Thiếu hụt 20 đơn vị sản phẩm.",
+          "Dư thừa 10 đơn vị sản phẩm.",
+          "Không bị ảnh hưởng vì giá sàn không có hiệu lực."
+        ],
+        ans: 0,
+        exp: "Cân bằng: 100 − <i>Q</i> = 20 + <i>Q</i> ⇒ <i>Q<sub>E</sub></i> = 40, <i>P<sub>E</sub></i> = 60. Vì <i>P</i><sub>sàn</sub> = 70 &gt; 60 nên có hiệu lực.<br/>Tại <i>P</i> = 70: <i>Q<sub>D</sub></i> = 100 − 70 = 30; <i>Q<sub>S</sub></i> = 70 − 20 = 50 ⇒ <b>Dư thừa 50 − 30 = 20 đơn vị</b>."
+      },
+      {
+        id: 32, ch: 2, type: "Tính toán",
+        q: "Thị trường có hàm cầu <i>P</i> = 100 − 2<i>Q</i> và hàm cung <i>P</i> = 10 + <i>Q</i>. Chính phủ đánh thuế <b><i>t</i> = 9 đồng/sản phẩm</b> vào người bán. Mức giá người mua phải trả (<i>P<sub>D</sub></i>) và giá người bán thực nhận (<i>P<sub>S</sub></i>) sau thuế lần lượt là:",
+        options: [
+          "<i>P<sub>D</sub></i> = 49 và <i>P<sub>S</sub></i> = 40.",
+          "<i>P<sub>D</sub></i> = 46 và <i>P<sub>S</sub></i> = 37.",
+          "<i>P<sub>D</sub></i> = 44,5 và <i>P<sub>S</sub></i> = 35,5.",
+          "<i>P<sub>D</sub></i> = 43 và <i>P<sub>S</sub></i> = 34."
+        ],
+        ans: 1,
+        exp: "Đánh thuế <i>t</i> = 9 vào người bán ⇒ phương trình cung mới: <i>P</i> = (10 + <i>Q</i>) + 9 = 19 + <i>Q</i>.<br/>Cân bằng mới: 100 − 2<i>Q</i> = 19 + <i>Q</i> ⇔ 3<i>Q</i> = 81 ⇒ <i>Q<sub>t</sub></i> = 27.<br/>• Giá người mua trả: <i>P<sub>D</sub></i> = 100 − 2(27) = <b>46</b>.<br/>• Giá người bán thực nhận: <i>P<sub>S</sub></i> = <i>P<sub>D</sub> − t</i> = 46 − 9 = <b>37</b>."
+      },
+      {
+        id: 33, ch: 2, type: "Bẫy đề thi",
+        q: "Với số liệu ở câu 32 (<i>P<sub>E</sub></i> = 40, thuế <i>t</i> = 9, <i>P<sub>D</sub></i> = 46, <i>P<sub>S</sub></i> = 37), nhận định nào sau đây là <b>ĐÚNG</b> về phân chia gánh nặng thuế?",
+        options: [
+          "Người bán chịu nhiều thuế hơn do thuế đánh trực tiếp vào người bán.",
+          "Người mua chịu 6 đồng/sp, người bán chịu 3 đồng/sp vì cầu kém co giãn hơn cung.",
+          "Người mua và người bán chia đều mỗi bên chịu 4,5 đồng/sp.",
+          "Người mua chịu 6 đồng/sp vì đường cầu co giãn hơn đường cung."
+        ],
+        ans: 1,
+        exp: "Người mua chịu: <i>P<sub>D</sub> − P<sub>E</sub></i> = 46 − 40 = <b>6 đồng/sp</b>; người bán chịu: <i>P<sub>E</sub> − P<sub>S</sub></i> = 40 − 37 = <b>3 đồng/sp</b>. Nguyên tắc vàng: <b>bên nào kém co giãn hơn sẽ chịu phần thuế lớn hơn</b>."
+      },
+      {
+        id: 34, ch: 2, type: "Bẫy đề thi",
+        q: "Nếu Chính phủ chuyển từ việc đánh thuế <i>t</i> = 10 đồng/sp vào người bán sang đánh thuế <i>t</i> = 10 đồng/sp vào người mua, điều gì sẽ xảy ra?",
+        options: [
+          "Giá người mua trả tăng thêm 10 đồng/sp và sản lượng giảm mạnh hơn.",
+          "Người mua sẽ gánh chịu toàn bộ 100% gánh nặng thuế.",
+          "Sản lượng giao dịch, giá người mua trả, giá người bán nhận và gánh nặng thuế hoàn toàn không đổi.",
+          "Doanh thu thuế của Chính phủ giảm đi một nửa."
+        ],
+        ans: 2,
+        exp: "Đây là định lý bất biến về thuế trong Kinh tế vi mô: <b>tác động kinh tế của thuế không phụ thuộc vào việc luật pháp quy định người mua hay người bán là người nộp thuế</b>."
+      },
+
+      // ==================== CHƯƠNG 3: THỊ TRƯỜNG VÀ PHÚC LỢI (14 câu) ====================
+      {
+        id: 35, ch: 3, type: "Lý thuyết",
+        q: "<b>Thặng dư tiêu dùng (<i>CS</i>)</b> của một cá nhân hoặc toàn thị trường được đo lường bằng:",
+        options: [
+          "Tổng số tiền người mua phải chi trả cho nhà sản xuất.",
+          "Phần diện tích nằm phía dưới đường cung và phía trên mức giá thị trường.",
+          "Phần diện tích nằm phía dưới đường cầu và phía trên mức giá người mua thực trả.",
+          "Lợi nhuận ròng còn lại của doanh nghiệp sau khi trừ chi phí cố định."
+        ],
+        ans: 2,
+        exp: "<i>CS</i> là phần chênh lệch giữa mức giá tối đa sẵn sàng trả (trên đường cầu) và mức giá thực tế phải trả."
+      },
+      {
+        id: 36, ch: 3, type: "Lý thuyết",
+        q: "Tại điểm cân bằng của thị trường cạnh tranh hoàn hảo (không có ngoại ứng và không có sự can thiệp của Chính phủ):",
+        options: [
+          "Tổng thặng dư xã hội (<i>NSB = CS + PS</i>) đạt giá trị cực đại và <i>DWL</i> = 0.",
+          "Thặng dư tiêu dùng luôn bằng 0 vì người bán đặt giá tối đa.",
+          "Thặng dư sản xuất luôn lớn hơn thặng dư tiêu dùng.",
+          "Cần áp dụng giá trần để tối đa hóa tổng thặng dư xã hội."
+        ],
+        ans: 0,
+        exp: "Điểm cân bằng cạnh tranh phân bổ nguồn lực đạt hiệu quả Pareto: mọi giao dịch có <i>MB ≥ MC</i> đều được thực hiện nên <b><i>NSB</i> đạt cực đại</b> và không có phần mất không (<i>DWL</i> = 0)."
+      },
+      {
+        id: 37, ch: 3, type: "Tính toán",
+        q: "Thị trường có hàm cầu <i>P</i> = 100 − 2<i>Q</i> và hàm cung <i>P</i> = 20 + 2<i>Q</i>. Tại điểm cân bằng thị trường, thặng dư tiêu dùng (<i>CS</i>) và thặng dư sản xuất (<i>PS</i>) lần lượt là:",
+        options: [
+          "<i>CS</i> = 400 và <i>PS</i> = 400.",
+          "<i>CS</i> = 800 và <i>PS</i> = 400.",
+          "<i>CS</i> = 200 và <i>PS</i> = 200.",
+          "<i>CS</i> = 600 và <i>PS</i> = 200."
+        ],
+        ans: 0,
+        exp: "Cân bằng: 100 − 2<i>Q</i> = 20 + 2<i>Q</i> ⇒ <i>Q<sub>E</sub></i> = 20, <i>P<sub>E</sub></i> = 60.<br/>• <i>CS</i> = ½ × (100 − 60) × 20 = <b>400</b>.<br/>• <i>PS</i> = ½ × (60 − 20) × 20 = <b>400</b>."
+      },
+      {
+        id: 38, ch: 3, type: "Tính toán",
+        q: "Cho thị trường cạnh tranh có <i>P</i> = 90 − <i>Q</i> và <i>P</i> = 30 + 2<i>Q</i>. Tổng thặng dư xã hội (<i>NSB</i>) tại trạng thái cân bằng bằng bao nhiêu?",
+        options: [
+          "400.",
+          "600.",
+          "900.",
+          "1.200."
+        ],
+        ans: 1,
+        exp: "Cân bằng: 90 − <i>Q</i> = 30 + 2<i>Q</i> ⇒ <i>Q<sub>E</sub></i> = 20, <i>P<sub>E</sub></i> = 70.<br/><b>Công thức tính nhanh:</b> <i>NSB</i> = ½ × (<i>P</i><sub>max cầu</sub> − <i>P</i><sub>min cung</sub>) × <i>Q<sub>E</sub></i> = ½ × (90 − 30) × 20 = <b>600</b>."
+      },
+      {
+        id: 39, ch: 3, type: "Tính toán",
+        q: "Thị trường có <i>P</i> = 100 − <i>Q</i> và <i>P</i> = 20 + <i>Q</i>. Chính phủ đánh thuế <b><i>t</i> = 20 đồng/sản phẩm</b>. Phần mất không (<i>DWL</i>) và doanh thu thuế (<i>T</i>) lần lượt là:",
+        options: [
+          "<i>DWL</i> = 200 và <i>T</i> = 600.",
+          "<i>DWL</i> = 100 và <i>T</i> = 600.",
+          "<i>DWL</i> = 100 và <i>T</i> = 800.",
+          "<i>DWL</i> = 50 và <i>T</i> = 400."
+        ],
+        ans: 1,
+        exp: "Ban đầu: 100 − <i>Q</i> = 20 + <i>Q</i> ⇒ <i>Q<sub>E</sub></i> = 40.<br/>Sau thuế: 100 − <i>Q</i> = (20 + <i>Q</i>) + 20 ⇒ 2<i>Q</i> = 60 ⇒ <i>Q<sub>t</sub></i> = 30.<br/>• <i>DWL</i> = ½ × <i>t</i> × (<i>Q<sub>E</sub> − Q<sub>t</sub></i>) = ½ × 20 × (40 − 30) = <b>100</b>.<br/>• Doanh thu thuế: <i>T</i> = <i>t</i> × <i>Q<sub>t</sub></i> = 20 × 30 = <b>600</b>."
+      },
+      {
+        id: 40, ch: 3, type: "Bẫy đề thi",
+        q: "Trên một thị trường cung cầu tuyến tính, nếu Chính phủ tăng mức thuế đơn vị từ <b><i>t</i> = 5 đồng/sp lên <i>t</i> = 15 đồng/sp</b> (gấp 3 lần, sản lượng sau thuế vẫn dương), phần mất không (<i>DWL</i>) sẽ:",
+        options: [
+          "Tăng lên gấp 3 lần.",
+          "Tăng lên gấp 6 lần.",
+          "Tăng lên gấp 9 lần.",
+          "Giảm đi một nửa vì ít giao dịch diễn ra hơn."
+        ],
+        ans: 2,
+        exp: "Trong công thức <i>DWL</i> = ½ × <i>t</i> × (<i>Q<sub>E</sub> − Q<sub>t</sub></i>), khi mức thuế <i>t</i> tăng gấp <i>k</i> lần thì lượng sụt giảm (<i>Q<sub>E</sub> − Q<sub>t</sub></i>) cũng tăng gấp <i>k</i> lần ⇒ <b><i>DWL</i> tăng gấp <i>k</i><sup>2</sup> lần</b>. Ở đây <i>k</i> = 3 ⇒ <i>DWL</i> tăng gấp <b>9 lần</b>."
+      },
+      {
+        id: 41, ch: 3, type: "Bẫy đề thi",
+        q: "Theo đường cong Laffer, khi Chính phủ tăng dần mức thuế đơn vị <i>t</i> từ 0 lên rất cao (tiến đến mức làm thị trường ngừng giao dịch), tổng doanh thu thuế của Chính phủ sẽ biến động như thế nào?",
+        options: [
+          "Luôn tăng tuyến tính tỷ lệ thuận với mức thuế <i>t</i>.",
+          "Ban đầu tăng dần, đạt cực đại rồi sau đó giảm dần về 0.",
+          "Ban đầu giảm rồi sau đó tăng vọt.",
+          "Luôn giữ nguyên không đổi."
+        ],
+        ans: 1,
+        exp: "Doanh thu thuế = <i>t</i> × <i>Q<sub>t</sub></i>. Khi thuế tăng vừa phải, tác động tăng <i>t</i> mạnh hơn giảm <i>Q<sub>t</sub></i> nên doanh thu tăng; khi thuế quá cao, sản lượng sụt giảm mạnh khiến doanh thu thuế <b>quay đầu giảm về 0</b>."
+      },
+      {
+        id: 42, ch: 3, type: "Tính toán",
+        q: "Thị trường có hàm cầu <i>P</i> = 80 − <i>Q</i> và hàm cung <i>P</i> = 20 + <i>Q</i>. Nếu Chính phủ <b>trợ cấp <i>s</i> = 10 đồng/sản phẩm</b> cho nhà sản xuất, sản lượng mới (<i>Q<sub>s</sub></i>) và phần mất không (<i>DWL</i>) lần lượt là:",
+        options: [
+          "<i>Q<sub>s</sub></i> = 35 và <i>DWL</i> = 25.",
+          "<i>Q<sub>s</sub></i> = 40 và <i>DWL</i> = 50.",
+          "<i>Q<sub>s</sub></i> = 25 và <i>DWL</i> = 25.",
+          "<i>Q<sub>s</sub></i> = 35 và <i>DWL</i> = 50."
+        ],
+        ans: 0,
+        exp: "Ban đầu: 80 − <i>Q</i> = 20 + <i>Q</i> ⇒ <i>Q<sub>E</sub></i> = 30.<br/>Với trợ cấp, <i>P<sub>S</sub> − P<sub>D</sub> = s</i> ⇒ (20 + <i>Q</i>) − (80 − <i>Q</i>) = 10 ⇔ 2<i>Q</i> = 70 ⇒ <b><i>Q<sub>s</sub></i> = 35</b>.<br/>• <i>DWL</i> = ½ × <i>s</i> × (<i>Q<sub>s</sub> − Q<sub>E</sub></i>) = ½ × 10 × (35 − 30) = <b>25</b>."
+      },
+      {
+        id: 43, ch: 3, type: "Tính toán",
+        q: "Cho thị trường <i>P</i> = 100 − <i>Q</i> và <i>P</i> = 20 + <i>Q</i> (cân bằng tại <i>P<sub>E</sub></i> = 60, <i>Q<sub>E</sub></i> = 40). Nếu Chính phủ đặt <b>giá trần <i>P</i><sub>trần</sub> = 50</b> (giả sử hàng được phân bổ cho người định giá cao nhất), phần mất không (<i>DWL</i>) bằng:",
+        options: [
+          "50.",
+          "100.",
+          "150.",
+          "200."
+        ],
+        ans: 1,
+        exp: "Tại <i>P</i> = 50, lượng cung chỉ còn <i>Q<sub>S</sub></i> = 50 − 20 = 30. Gióng <i>Q</i> = 30 lên đường cầu được <i>P<sub>D</sub></i> = 100 − 30 = 70.<br/>Tam giác mất không: <i>DWL</i> = ½ × (70 − 50) × (40 − 30) = <b>100</b>."
+      },
+      {
+        id: 44, ch: 3, type: "Lý thuyết",
+        q: "Một nền kinh tế nhỏ mở cửa thương mại tự do đối với mặt hàng thép. Biết giá cân bằng nội địa khi đóng cửa nhỏ hơn giá thế giới (<b><i>P<sub>E</sub></i> &lt; <i>P<sub>W</sub></i></b>). Khi mở cửa, kết cục nào đúng?",
+        options: [
+          "Quốc gia sẽ nhập khẩu thép; người mua lợi, người bán thiệt, <i>NSB</i> tăng.",
+          "Quốc gia sẽ xuất khẩu thép; người bán lợi, người mua thiệt, <i>NSB</i> tăng.",
+          "Quốc gia sẽ xuất khẩu thép; cả người mua và người bán đều lợi.",
+          "Tổng thặng dư xã hội (<i>NSB</i>) bị sụt giảm do mất ổn định giá."
+        ],
+        ans: 1,
+        exp: "<i>P<sub>E</sub> &lt; P<sub>W</sub></i> chứng tỏ nước đó sản xuất thép rẻ hơn thế giới (có lợi thế so sánh) ⇒ <b>xuất khẩu</b>. Giá trong nước tăng lên bằng <i>P<sub>W</sub></i> khiến người bán lợi lớn, người mua thiệt nhỏ, nhưng tổng phúc lợi <b><i>NSB</i> luôn tăng</b>."
+      },
+      {
+        id: 45, ch: 3, type: "Tính toán",
+        q: "Thị trường gạo nội địa có hàm cầu <i>P</i> = 100 − 2<i>Q</i> và hàm cung <i>P</i> = 20 + 2<i>Q</i>. Khi mở cửa thương mại tự do với mức giá thế giới <b><i>P<sub>W</sub></i> = 40</b>, quốc gia này sẽ:",
+        options: [
+          "Xuất khẩu 20 đơn vị gạo.",
+          "Nhập khẩu 20 đơn vị gạo.",
+          "Nhập khẩu 10 đơn vị gạo.",
+          "Không xuất khẩu cũng không nhập khẩu."
+        ],
+        ans: 1,
+        exp: "Giá nội địa đóng cửa: <i>P<sub>E</sub></i> = 60 &gt; <i>P<sub>W</sub></i> = 40 ⇒ <b>nhập khẩu</b>.<br/>Tại <i>P<sub>W</sub></i> = 40: <i>Q<sub>D</sub></i> = (100 − 40)/2 = 30; <i>Q<sub>S</sub></i> = (40 − 20)/2 = 10 ⇒ Lượng nhập khẩu = 30 − 10 = <b>20 đơn vị</b>."
+      },
+      {
+        id: 46, ch: 3, type: "Tính toán",
+        q: "Tiếp tục số liệu câu 45 (<i>P</i> = 100 − 2<i>Q</i>, <i>P</i> = 20 + 2<i>Q</i>, <i>P<sub>W</sub></i> = 40). Nếu Chính phủ đánh <b>thuế nhập khẩu <i>t</i> = 10 đồng/sp</b>, doanh thu thuế nhập khẩu và phần mất không (<i>DWL</i>) lần lượt là:",
+        options: [
+          "Doanh thu thuế = 100 và <i>DWL</i> = 50.",
+          "Doanh thu thuế = 200 và <i>DWL</i> = 50.",
+          "Doanh thu thuế = 100 và <i>DWL</i> = 25.",
+          "Doanh thu thuế = 150 và <i>DWL</i> = 100."
+        ],
+        ans: 0,
+        exp: "Giá nội địa sau thuế: <i>P</i> = 40 + 10 = 50.<br/>• <i>Q<sub>S</sub></i> mới = (50 − 20)/2 = 15 (tăng thêm 5).<br/>• <i>Q<sub>D</sub></i> mới = (100 − 50)/2 = 25 (giảm đi 5).<br/>• Nhập khẩu mới = 25 − 15 = 10 ⇒ <b>Doanh thu thuế</b> = 10 × 10 = <b>100</b>.<br/>• <b><i>DWL</i></b> (gồm 2 tam giác nhỏ) = ½ × 10 × 5 + ½ × 10 × 5 = <b>50</b>."
+      },
+      {
+        id: 47, ch: 3, type: "Bẫy đề thi",
+        q: "Khi so sánh chính sách <b>thuế nhập khẩu</b> và <b>hạn ngạch nhập khẩu</b> (không bán đấu giá giấy phép) cùng làm giá nội địa tăng từ <i>P<sub>W</sub></i> lên <i>P<sub>W</sub> + t</i>, điểm khác biệt cơ bản về mặt phúc lợi là:",
+        options: [
+          "Hạn ngạch không gây ra phần mất không (<i>DWL</i>) như thuế nhập khẩu.",
+          "Thuế nhập khẩu làm người tiêu dùng thiệt nhiều hơn hạn ngạch.",
+          "Thuế nhập khẩu tạo doanh thu cho ngân sách Chính phủ, còn hạn ngạch chuyển khoản lợi nhuận đó cho người có giấy phép nhập khẩu.",
+          "Hạn ngạch làm tăng tổng thặng dư xã hội so với thương mại tự do."
+        ],
+        ans: 2,
+        exp: "Cả thuế nhập khẩu lẫn hạn ngạch đều làm tăng giá lên <i>P<sub>W</sub> + t</i>, giảm nhập khẩu như nhau và gây ra cùng diện tích 2 tam giác <i>DWL</i>. Điểm khác biệt duy nhất là hình chữ nhật ở giữa chảy vào túi <b>Chính phủ</b> (thuế) hay túi <b>người sở hữu giấy phép</b> (hạn ngạch)."
+      },
+      {
+        id: 48, ch: 3, type: "Lý thuyết",
+        q: "Khi một quốc gia nhỏ mở cửa và bắt đầu <b>nhập khẩu</b> một mặt hàng (<i>P<sub>W</sub> &lt; P<sub>E</sub></i>), nhận định nào sau đây đúng?",
+        options: [
+          "Thặng dư của người bán trong nước giảm lớn hơn mức tăng thặng dư người mua.",
+          "Phần thặng dư tăng thêm của người tiêu dùng lớn hơn phần thặng dư bị mất đi của nhà sản xuất trong nước.",
+          "Cả người tiêu dùng và nhà sản xuất trong nước đều có thặng dư tăng lên.",
+          "Người tiêu dùng trong nước phải chịu thiệt do giá tăng."
+        ],
+        ans: 1,
+        exp: "Giá nội địa giảm giúp người tiêu dùng được lợi (Δ<i>CS</i> &gt; 0), nhà sản xuất thiệt (Δ<i>PS</i> &lt; 0), nhưng <b>|Δ<i>CS</i>| &gt; |Δ<i>PS</i>|</b> nên tổng thặng dư xã hội tăng thêm một tam giác lợi ích thương mại."
+      },
+
+      // ==================== CHƯƠNG 4: HÀNH VI CỦA HÃNG & 4 CẤU TRÚC THỊ TRƯỜNG (32 câu) ====================
+      // --- 4A: Sản xuất & Chi phí (10 câu) ---
+      {
+        id: 49, ch: 4, type: "Lý thuyết",
+        q: "Điểm khác biệt cốt lõi giữa <b>ngắn hạn</b> và <b>dài hạn</b> trong lý thuyết sản xuất của doanh nghiệp là:",
+        options: [
+          "Ngắn hạn là dưới 1 năm, dài hạn là từ 1 năm trở lên.",
+          "Trong ngắn hạn có ít nhất một đầu vào cố định, còn trong dài hạn tất cả các đầu vào đều biến đổi.",
+          "Trong ngắn hạn doanh nghiệp không có chi phí cố định <i>FC</i>.",
+          "Trong dài hạn doanh nghiệp chỉ được thay đổi số lượng lao động <i>L</i>."
+        ],
+        ans: 1,
+        exp: "Trong Kinh tế vi mô, ngắn hạn và dài hạn <b>không</b> phân biệt bằng mốc thời gian cố định (tháng/năm) mà dựa vào việc có còn yếu tố đầu vào nào cố định (thường là vốn <i>K</i>) hay không."
+      },
+      {
+        id: 50, ch: 4, type: "Tính toán",
+        q: "Một xưởng sản xuất thuê <b>5 công nhân</b> thì tạo ra <b>100 sản phẩm</b>; khi thuê thêm công nhân thứ 6 thì tổng sản lượng đạt <b>114 sản phẩm</b>. Năng suất bình quân tại <i>L</i> = 5 (<i>AP<sub>L</sub></i>) và năng suất cận biên của công nhân thứ 6 (<i>MP<sub>L</sub></i>) lần lượt là:",
+        options: [
+          "<i>AP<sub>L</sub></i> = 20 và <i>MP<sub>L</sub></i> = 14.",
+          "<i>AP<sub>L</sub></i> = 19 và <i>MP<sub>L</sub></i> = 14.",
+          "<i>AP<sub>L</sub></i> = 20 và <i>MP<sub>L</sub></i> = 19.",
+          "<i>AP<sub>L</sub></i> = 14 và <i>MP<sub>L</sub></i> = 20."
+        ],
+        ans: 0,
+        exp: "• <i>AP<sub>L</sub></i>(5) = <i>Q/L</i> = 100 / 5 = <b>20</b>.<br/>• <i>MP<sub>L</sub></i>(6) = Δ<i>Q</i> / Δ<i>L</i> = (114 − 100) / (6 − 5) = <b>14</b>."
+      },
+      {
+        id: 51, ch: 4, type: "Lý thuyết",
+        q: "Trong ngắn hạn, khi đường năng suất cận biên của lao động (<i>MP<sub>L</sub></i>) nằm <b>phía dưới</b> đường năng suất bình quân (<i>AP<sub>L</sub></i>), đường <i>AP<sub>L</sub></i> sẽ có xu hướng:",
+        options: [
+          "Đang tăng dần lên.",
+          "Đang giảm dần xuống.",
+          "Đạt giá trị cực đại.",
+          "Không thay đổi."
+        ],
+        ans: 1,
+        exp: "Giống như điểm thi môn mới (<i>MP</i>) thấp hơn điểm trung bình hiện tại (<i>AP</i>) sẽ kéo điểm trung bình đi xuống: khi <i>MP<sub>L</sub> &lt; AP<sub>L</sub></i> thì <i>AP<sub>L</sub></i> <b>đang giảm</b>. Đường <i>MP<sub>L</sub></i> cắt <i>AP<sub>L</sub></i> tại đúng đỉnh <i>AP<sub>L max</sub></i>."
+      },
+      {
+        id: 52, ch: 4, type: "Tính toán",
+        q: "Một doanh nghiệp có hàm sản xuất ngắn hạn <i>Q</i> = 15<i>L</i><sup>2</sup> − <i>L</i><sup>3</sup>. Năng suất cận biên của lao động (<i>MP<sub>L</sub></i>) đạt giá trị cực đại tại mức lao động <i>L</i> bằng:",
+        options: [
+          "<i>L</i> = 3.",
+          "<i>L</i> = 5.",
+          "<i>L</i> = 7,5.",
+          "<i>L</i> = 10."
+        ],
+        ans: 1,
+        exp: "Đạo hàm bậc nhất tìm năng suất cận biên: <i>MP<sub>L</sub> = Q'<sub>L</sub></i> = 30<i>L</i> − 3<i>L</i><sup>2</sup>.<br/><i>MP<sub>L</sub></i> đạt cực đại khi (<i>MP<sub>L</sub></i>)' = 30 − 6<i>L</i> = 0 ⇒ <b><i>L</i> = 5</b>.<br/><i>(Lưu ý: <i>L</i> = 7,5 là điểm cực đại của <i>AP<sub>L</sub></i>, không phải <i>MP<sub>L</sub></i>).</i>"
+      },
+      {
+        id: 53, ch: 4, type: "Bẫy đề thi",
+        q: "Hàm sản xuất dài hạn của một hãng có dạng Cobb-Douglas: <b><i>Q</i> = 3<i>K</i><sup>0,3</sup><i>L</i><sup>0,7</sup></b>. Nếu hãng tăng đồng thời cả vốn (<i>K</i>) và lao động (<i>L</i>) lên <b>gấp đôi</b> thì sản lượng sẽ:",
+        options: [
+          "Tăng ít hơn gấp đôi (hiệu suất giảm theo quy mô).",
+          "Tăng đúng gấp đôi (hiệu suất không đổi theo quy mô).",
+          "Tăng nhiều hơn gấp đôi (hiệu suất tăng theo quy mô).",
+          "Không thể xác định vì không biết giá của <i>K</i> và <i>L</i>."
+        ],
+        ans: 1,
+        exp: "Với hàm <i>Q = A·K<sup>α</sup>L<sup>β</sup></i>, ta xét tổng số mũ <b><i>α + β</i></b> = 0,3 + 0,7 = <b>1</b> ⇒ <b>Hiệu suất không đổi theo quy mô</b> (đầu vào tăng 2 lần ⇒ đầu ra tăng đúng 2 lần)."
+      },
+      {
+        id: 54, ch: 4, type: "Tính toán",
+        q: "Anh Minh nghỉ công việc lương <b>15 triệu/tháng</b> và rút <b>1 tỷ đồng</b> tiết kiệm (lãi suất <b>0,5%/tháng</b>) để mở tiệm bánh. Trong tháng đầu, doanh thu đạt <b>90 triệu</b>, tiền nguyên liệu và thuê nhân viên hết <b>62 triệu</b>. Lợi nhuận kế toán và lợi nhuận kinh tế lần lượt là:",
+        options: [
+          "Π<sub>kế toán</sub> = 28 triệu và Π<sub>kinh tế</sub> = 8 triệu.",
+          "Π<sub>kế toán</sub> = 28 triệu và Π<sub>kinh tế</sub> = 13 triệu.",
+          "Π<sub>kế toán</sub> = 13 triệu và Π<sub>kinh tế</sub> = 8 triệu.",
+          "Π<sub>kế toán</sub> = 28 triệu và Π<sub>kinh tế</sub> = −7 triệu."
+        ],
+        ans: 0,
+        exp: "• Chi phí hiện = 62 triệu ⇒ <b>Π<sub>kế toán</sub></b> = 90 − 62 = <b>28 triệu</b>.<br/>• Chi phí ẩn = 15 (lương bỏ lỡ) + 5 (lãi tiết kiệm 1.000 × 0,5%) = 20 triệu.<br/>• <b>Π<sub>kinh tế</sub></b> = 90 − (62 + 20) = <b>8 triệu</b>."
+      },
+      {
+        id: 55, ch: 4, type: "Bẫy đề thi",
+        q: "Một công ty đã chi 2 tỷ đồng mua một phần mềm chuyên biệt không thể hoàn tiền hay bán lại cho ai. Khi cân nhắc có nên tiếp tục phát triển dự án mới sử dụng phần mềm này hay không, công ty nên:",
+        options: [
+          "Bắt buộc tính đủ 2 tỷ đồng vào chi phí cận biên của dự án.",
+          "Xem 2 tỷ đồng là chi phí chìm và bỏ qua khi ra quyết định ở hiện tại.",
+          "Chỉ tính 50% (1 tỷ đồng) để chia sẻ rủi ro.",
+          "Luôn tiếp tục dự án cho đến khi thu hồi đủ 2 tỷ đồng mới dừng."
+        ],
+        ans: 1,
+        exp: "<b>Chi phí chìm</b> là chi phí đã phát sinh trong quá khứ và không thể thu hồi được, do đó <b>không ảnh hưởng</b> đến quyết định kinh tế ở hiện tại."
+      },
+      {
+        id: 56, ch: 4, type: "Tính toán",
+        q: "Một doanh nghiệp có hàm tổng chi phí ngắn hạn <i>TC</i> = <i>Q</i><sup>2</sup> + 8<i>Q</i> + 144. Tại mức sản lượng <b><i>Q</i> = 6</b>, các giá trị <i>AFC</i>, <i>AVC</i> và <i>MC</i> lần lượt là:",
+        options: [
+          "<i>AFC</i> = 24; <i>AVC</i> = 14; <i>MC</i> = 20.",
+          "<i>AFC</i> = 24; <i>AVC</i> = 20; <i>MC</i> = 14.",
+          "<i>AFC</i> = 14; <i>AVC</i> = 24; <i>MC</i> = 20.",
+          "<i>AFC</i> = 38; <i>AVC</i> = 14; <i>MC</i> = 20."
+        ],
+        ans: 0,
+        exp: "Từ <i>TC = Q</i><sup>2</sup> + 8<i>Q</i> + 144 ta có: <i>FC</i> = 144; <i>VC = Q</i><sup>2</sup> + 8<i>Q</i>.<br/>• <i>AFC</i>(6) = 144 / 6 = <b>24</b>.<br/>• <i>AVC</i> = <i>Q</i> + 8 ⇒ <i>AVC</i>(6) = <b>14</b>.<br/>• <i>MC = TC'<sub>Q</sub></i> = 2<i>Q</i> + 8 ⇒ <i>MC</i>(6) = <b>20</b>."
+      },
+      {
+        id: 57, ch: 4, type: "Bẫy đề thi",
+        q: "Phát biểu nào sau đây là <b>SAI</b> về mối quan hệ hình học giữa các đường chi phí ngắn hạn?",
+        options: [
+          "Đường <i>MC</i> luôn cắt đường <i>ATC</i> tại điểm cực tiểu của <i>ATC</i>.",
+          "Đường <i>MC</i> luôn cắt đường <i>AVC</i> tại điểm cực tiểu của <i>AVC</i>.",
+          "Đường <i>AFC</i> luôn dốc xuống về phía phải khi sản lượng <i>Q</i> tăng.",
+          "Khi sản lượng <i>Q</i> tăng, đường <i>AVC</i> và đường <i>ATC</i> ngày càng tách xa nhau hơn."
+        ],
+        ans: 3,
+        exp: "Khoảng cách theo chiều dọc giữa <i>ATC</i> và <i>AVC</i> chính là <b><i>AFC</i> = <i>FC/Q</i></b>. Khi <i>Q</i> càng lớn thì <i>AFC</i> càng tiến gần về 0 nên hai đường <i>ATC</i> và <i>AVC</i> <b>ngày càng tiến lại gần nhau</b> (không bao giờ cắt nhau)."
+      },
+      {
+        id: 58, ch: 4, type: "Bẫy đề thi",
+        q: "Khi Chính phủ đánh một khoản <b>thuế khoán</b> (thuế cố định hàng năm không phụ thuộc vào sản lượng <i>Q</i>) vào một doanh nghiệp, những đường chi phí nào bị dịch chuyển?",
+        options: [
+          "Tất cả các đường chi phí ngắn hạn kể cả <i>MC</i>.",
+          "Đường <i>FC</i>, <i>TC</i>, <i>AFC</i> và <i>ATC</i> dịch lên trên; còn <i>VC</i>, <i>AVC</i> và <i>MC</i> không đổi.",
+          "Chỉ đường <i>MC</i> và <i>AVC</i> dịch chuyển lên trên.",
+          "Chỉ đường <i>FC</i> thay đổi, còn đường <i>ATC</i> giữ nguyên."
+        ],
+        ans: 1,
+        exp: "Thuế khoán cộng vào hằng số <i>FC</i>. Khi đạo hàm theo <i>Q</i>, đạo hàm hằng số bằng 0 nên <b><i>MC</i> không đổi</b> (<i>VC</i> và <i>AVC</i> cũng không đổi)."
+      },
+
+      // --- 4B: Cạnh tranh hoàn hảo (8 câu) ---
+      {
+        id: 59, ch: 4, type: "Lý thuyết",
+        q: "Đặc điểm nào sau đây thuộc cấu trúc thị trường <b>cạnh tranh hoàn hảo</b>?",
+        options: [
+          "Một hãng duy nhất bán sản phẩm không có thay thế gần gũi.",
+          "Các hãng chi nhiều ngân sách quảng cáo để tạo sự khác biệt cho sản phẩm.",
+          "Rất nhiều người mua và người bán, sản phẩm đồng nhất và tự do gia nhập ngành.",
+          "Một số ít hãng lớn chi phối thị trường và phản ứng phụ thuộc lẫn nhau."
+        ],
+        ans: 2,
+        exp: "Cạnh tranh hoàn hảo có sản phẩm <b>hoàn toàn đồng nhất</b>, rất nhiều hãng chấp nhận giá và tự do gia nhập/rút lui khỏi ngành."
+      },
+      {
+        id: 60, ch: 4, type: "Lý thuyết",
+        q: "Đối với một hãng cạnh tranh hoàn hảo chấp nhận giá thị trường <i>P</i>, nhận định nào đúng?",
+        options: [
+          "Đường cầu của hãng dốc xuống và <i>MR</i> nằm dưới đường cầu.",
+          "Đường cầu của hãng nằm ngang và trùng với đường giá, đường doanh thu cận biên (<i>d ≡ P ≡ AR ≡ MR</i>).",
+          "Đường cung ngắn hạn là toàn bộ đường chi phí biến đổi bình quân <i>AVC</i>.",
+          "Doanh thu cận biên luôn nhỏ hơn giá bán thị trường (<i>MR &lt; P</i>)."
+        ],
+        ans: 1,
+        exp: "Vì hãng bán bao nhiêu cũng phải theo mức giá thị trường <i>P</i> không đổi, nên <i>TR = P×Q</i> ⇒ <b><i>MR = AR = P</i></b> (đường cầu nằm ngang)."
+      },
+      {
+        id: 61, ch: 4, type: "Tính toán",
+        q: "Một hãng cạnh tranh hoàn hảo có hàm tổng chi phí <i>TC</i> = <i>Q</i><sup>2</sup> + 6<i>Q</i> + 100. Nếu giá thị trường là <b><i>P</i> = 30</b>, mức sản lượng tối ưu và lợi nhuận kinh tế (Π) của hãng lần lượt là:",
+        options: [
+          "<i>Q</i> = 12 và Π = 44.",
+          "<i>Q</i> = 12 và Π = 144.",
+          "<i>Q</i> = 15 và Π = 50.",
+          "<i>Q</i> = 10 và Π = 40."
+        ],
+        ans: 0,
+        exp: "Điều kiện tối đa hóa lợi nhuận: <i>P = MC</i> ⇔ 30 = 2<i>Q</i> + 6 ⇒ <b><i>Q</i>* = 12</b>.<br/>• <i>TR</i> = 30 × 12 = 360.<br/>• <i>TC</i> = 12<sup>2</sup> + 6(12) + 100 = 144 + 72 + 100 = 316.<br/>• <b>Π</b> = 360 − 316 = <b>44</b>. <i>(144 là thặng dư sản xuất PS, không phải lợi nhuận!).</i>"
+      },
+      {
+        id: 62, ch: 4, type: "Tính toán",
+        q: "Với hãng cạnh tranh hoàn hảo có hàm chi phí <i>TC</i> = <i>Q</i><sup>2</sup> + 6<i>Q</i> + 100, mức giá <b>hòa vốn</b> (<i>P<sub>HV</sub></i>) của hãng bằng bao nhiêu?",
+        options: [
+          "<i>P</i> = 16.",
+          "<i>P</i> = 20.",
+          "<i>P</i> = 26.",
+          "<i>P</i> = 30."
+        ],
+        ans: 2,
+        exp: "Hòa vốn tại <i>P = ATC<sub>min</sub> = MC</i>:<br/><i>ATC</i> = <i>Q</i> + 6 + 100/<i>Q</i> = 2<i>Q</i> + 6 ⇔ <i>Q</i><sup>2</sup> = 100 ⇒ <i>Q</i> = 10.<br/>⇒ <b><i>P<sub>HV</sub></i></b> = <i>MC</i>(10) = 2(10) + 6 = <b>26</b>."
+      },
+      {
+        id: 63, ch: 4, type: "Tính toán",
+        q: "Một hãng cạnh tranh hoàn hảo có hàm chi phí <i>TC</i> = 2<i>Q</i><sup>2</sup> + 12<i>Q</i> + 50. Hãng sẽ quyết định <b>đóng cửa sản xuất</b> trong ngắn hạn nếu giá thị trường giảm xuống dưới mức nào?",
+        options: [
+          "<i>P</i> &lt; 12.",
+          "<i>P</i> &lt; 22.",
+          "<i>P</i> &lt; 32.",
+          "<i>P</i> &lt; 50."
+        ],
+        ans: 0,
+        exp: "Điểm đóng cửa là <i>P = AVC<sub>min</sub></i>. Từ <i>VC</i> = 2<i>Q</i><sup>2</sup> + 12<i>Q</i> ⇒ <i>AVC</i> = 2<i>Q</i> + 12. Vì <i>Q</i> ≥ 0, giá trị nhỏ nhất của <i>AVC</i> đạt tại <i>Q</i> = 0: <b><i>AVC<sub>min</sub></i> = 12</b>."
+      },
+      {
+        id: 64, ch: 4, type: "Bẫy đề thi",
+        q: "Với hãng cạnh tranh hoàn hảo ở câu 62 (<i>TC</i> = <i>Q</i><sup>2</sup> + 6<i>Q</i> + 100 có <i>P<sub>HV</sub></i> = 26 và <i>P<sub>ĐC</sub></i> = 6). Nếu giá thị trường là <b><i>P</i> = 20</b>, trong ngắn hạn hãng nên:",
+        options: [
+          "Đóng cửa sản xuất ngay lập tức vì đang bị lỗ.",
+          "Tiếp tục sản xuất tại <i>Q</i> = 7 để giảm thiểu khoản lỗ.",
+          "Tiếp tục sản xuất tại <i>Q</i> = 10 để đạt điểm hòa vốn.",
+          "Tăng giá bán lên 26 để khỏi lỗ."
+        ],
+        ans: 1,
+        exp: "Vì <i>AVC<sub>min</sub></i> (6) &lt; <i>P</i> (20) &lt; <i>ATC<sub>min</sub></i> (26), hãng sản xuất tại <i>P = MC</i> ⇔ 20 = 2<i>Q</i> + 6 ⇒ <i>Q</i> = 7. Lúc này <i>TR</i> = 140, <i>VC</i> = 91, <i>TC</i> = 191 ⇒ lỗ 51 (ít hơn mức lỗ 100 nếu đóng cửa)."
+      },
+      {
+        id: 65, ch: 4, type: "Tính toán",
+        q: "Một hãng cạnh tranh hoàn hảo có <i>TC</i> = 0,5<i>Q</i><sup>2</sup> + 10<i>Q</i> + 80. Tại mức giá thị trường <b><i>P</i> = 20</b>, thặng dư sản xuất (<i>PS</i>) và lợi nhuận kinh tế (Π) của hãng lần lượt là:",
+        options: [
+          "<i>PS</i> = 50 và Π = 50.",
+          "<i>PS</i> = 50 và Π = −30.",
+          "<i>PS</i> = −30 và Π = 50.",
+          "<i>PS</i> = 130 và Π = 50."
+        ],
+        ans: 1,
+        exp: "<i>P = MC</i> ⇔ 20 = <i>Q</i> + 10 ⇒ <i>Q</i>* = 10.<br/>• <i>TR</i> = 200; <i>VC</i> = 0,5(100) + 100 = 150; <i>FC</i> = 80.<br/>• <b><i>PS</i> = <i>TR − VC</i> = 200 − 150 = 50</b>.<br/>• <b>Π = <i>PS − FC</i> = 50 − 80 = −30</b>.<br/><i>(Bẫy NEU: Hãng vẫn có PS dương nhưng lợi nhuận kinh tế âm vì chưa bù hết FC!).</i>"
+      },
+      {
+        id: 66, ch: 4, type: "Lý thuyết",
+        q: "Tại trạng thái <b>cân bằng dài hạn</b> của ngành cạnh tranh hoàn hảo (giả sử ngành có chi phí không đổi), điều nào sau đây xảy ra?",
+        options: [
+          "Các hãng đạt lợi nhuận kinh tế dương nhờ quy mô tối ưu.",
+          "Các hãng sản xuất ở mức <i>P &gt; MC</i> và có công suất dư thừa.",
+          "<i>P = MR = MC = ATC<sub>min</sub></i> và lợi nhuận kinh tế của mọi hãng đều bằng 0.",
+          "Các hãng mới không thể gia nhập ngành."
+        ],
+        ans: 2,
+        exp: "Nhờ tự do gia nhập và rút lui, nếu Π &gt; 0 các hãng mới sẽ gia nhập làm cung tăng và giá giảm cho đến khi <b><i>P = ATC<sub>min</sub></i> và Π<sub>kinh tế</sub> = 0</b>."
+      },
+
+      // --- 4C: Độc quyền bán (9 câu) ---
+      {
+        id: 67, ch: 4, type: "Bẫy đề thi",
+        q: "Nguyên nhân nào sau đây dẫn đến sự hình thành của <b>độc quyền tự nhiên</b>?",
+        options: [
+          "Chính phủ cấp bằng phát minh sáng chế cho một loại thuốc mới.",
+          "Một công ty nắm giữ độc quyền toàn bộ nguồn mỏ kim cương.",
+          "Tính kinh tế theo quy mô lớn khiến một hãng cung ứng cho toàn thị trường với chi phí bình quân thấp hơn nhiều hãng.",
+          "Các công ty sáp nhập bất hợp pháp để nâng giá bán."
+        ],
+        ans: 2,
+        exp: "<b>Độc quyền tự nhiên</b> (như điện, nước, đường sắt) sinh ra do chi phí cố định rất lớn và đường <i>LAC</i> dốc xuống trên dải sản lượng toàn thị trường."
+      },
+      {
+        id: 68, ch: 4, type: "Tính toán",
+        q: "Một hãng độc quyền bán đứng trước đường cầu tuyến tính <i>P</i> = 160 − 4<i>Q</i>. Phương trình đường doanh thu cận biên (<i>MR</i>) của hãng là:",
+        options: [
+          "<i>MR</i> = 160 − 2<i>Q</i>.",
+          "<i>MR</i> = 160 − 4<i>Q</i>.",
+          "<i>MR</i> = 160 − 8<i>Q</i>.",
+          "<i>MR</i> = 80 − 4<i>Q</i>."
+        ],
+        ans: 2,
+        exp: "<b>Công thức bấm máy 3 giây:</b> Với cầu <i>P = a − bQ</i> ⇒ <i>TR = aQ − bQ</i><sup>2</sup> ⇒ <b><i>MR = a − 2bQ</i></b> (giữ nguyên tung độ gốc, gấp đôi độ dốc). Ở đây: <i>MR</i> = <b>160 − 8<i>Q</i></b>."
+      },
+      {
+        id: 69, ch: 4, type: "Tính toán",
+        q: "Một nhà độc quyền bán có hàm cầu <i>P</i> = 120 − 2<i>Q</i> và hàm tổng chi phí <i>TC</i> = <i>Q</i><sup>2</sup> + 30<i>Q</i> + 100. Sản lượng (<i>Q<sub>M</sub></i>) và giá bán (<i>P<sub>M</sub></i>) tối đa hóa lợi nhuận lần lượt là:",
+        options: [
+          "<i>Q<sub>M</sub></i> = 15 và <i>P<sub>M</sub></i> = 90.",
+          "<i>Q<sub>M</sub></i> = 15 và <i>P<sub>M</sub></i> = 60.",
+          "<i>Q<sub>M</sub></i> = 22,5 và <i>P<sub>M</sub></i> = 75.",
+          "<i>Q<sub>M</sub></i> = 20 và <i>P<sub>M</sub></i> = 80."
+        ],
+        ans: 0,
+        exp: "<i>MR</i> = 120 − 4<i>Q</i>; <i>MC</i> = 2<i>Q</i> + 30.<br/>Điều kiện tối ưu <i>MR = MC</i>: 120 − 4<i>Q</i> = 2<i>Q</i> + 30 ⇔ 6<i>Q</i> = 90 ⇒ <b><i>Q<sub>M</sub></i> = 15</b>.<br/><b>Nhớ gióng lên đường cầu tìm giá:</b> <i>P<sub>M</sub></i> = 120 − 2(15) = <b>90</b>."
+      },
+      {
+        id: 70, ch: 4, type: "Tính toán",
+        q: "Một thị trường có đường cầu <i>P</i> = 120 − 2<i>Q</i> và chi phí cận biên không đổi <i>MC</i> = 40. Nếu thị trường bị chi phối bởi một nhà <b>độc quyền bán</b> thay vì cạnh tranh hoàn hảo, phần mất không (<i>DWL</i>) gây ra là:",
+        options: [
+          "200.",
+          "400.",
+          "800.",
+          "1.600."
+        ],
+        ans: 1,
+        exp: "• Mức cạnh tranh hoàn hảo (<i>P = MC</i>): 120 − 2<i>Q<sub>C</sub></i> = 40 ⇒ <i>Q<sub>C</sub></i> = 40.<br/>• Mức độc quyền (<i>MR = MC</i>): 120 − 4<i>Q<sub>M</sub></i> = 40 ⇒ <i>Q<sub>M</sub></i> = 20, <i>P<sub>M</sub></i> = 80.<br/>• <b><i>DWL</i></b> = ½ × (<i>P<sub>M</sub> − MC</i>) × (<i>Q<sub>C</sub> − Q<sub>M</sub></i>) = ½ × (80 − 40) × (40 − 20) = <b>400</b>."
+      },
+      {
+        id: 71, ch: 4, type: "Bẫy đề thi",
+        q: "Một hãng độc quyền bán đang sản xuất tại mức sản lượng có doanh thu cận biên <i>MR</i> = 35 và chi phí cận biên <i>MC</i> = 50. Để tối đa hóa lợi nhuận, hãng nên:",
+        options: [
+          "Tăng sản lượng sản xuất và giảm giá bán.",
+          "Giảm sản lượng sản xuất và tăng giá bán.",
+          "Giữ nguyên sản lượng và tăng giá bán.",
+          "Tăng sản lượng sản xuất và tăng giá bán."
+        ],
+        ans: 1,
+        exp: "Vì <i>MR &lt; MC</i> (35 &lt; 50), đơn vị cuối cùng làm lợi nhuận giảm đi 15 đồng. Hãng cần <b>giảm sản lượng</b> (kéo theo <b>tăng giá bán</b> trên đường cầu dốc xuống) cho đến khi <i>MR = MC</i>."
+      },
+      {
+        id: 72, ch: 4, type: "Tính toán",
+        q: "Tại mức sản lượng tối đa hóa lợi nhuận, một nhà độc quyền đặt giá <b><i>P</i> = 80</b> trong khi chi phí cận biên là <b><i>MC</i> = 60</b>. Hệ số Lerner (<i>L</i>) và độ co giãn của cầu theo giá (<i>E<sub>P</sub><sup>D</sup></i>) tại điểm đó lần lượt là:",
+        options: [
+          "<i>L</i> = 0,25 và <i>E<sub>P</sub><sup>D</sup></i> = −4.",
+          "<i>L</i> = 0,33 và <i>E<sub>P</sub><sup>D</sup></i> = −3.",
+          "<i>L</i> = 0,75 và <i>E<sub>P</sub><sup>D</sup></i> = −1,33.",
+          "<i>L</i> = 0,25 và <i>E<sub>P</sub><sup>D</sup></i> = −0,25."
+        ],
+        ans: 0,
+        exp: "<i>L</i> = (<i>P − MC</i>) / <i>P</i> = (80 − 60) / 80 = <b>0,25</b>.<br/>Lại có <i>L</i> = −1 / <i>E<sub>P</sub><sup>D</sup></i> ⇒ <i>E<sub>P</sub><sup>D</sup></i> = −1 / 0,25 = <b>−4</b>."
+      },
+      {
+        id: 73, ch: 4, type: "Bẫy đề thi",
+        q: "Tại sao nhà độc quyền bán tối đa hóa lợi nhuận <b>KHÔNG BAO GIỜ</b> hoạt động tại phần đường cầu không co giãn (|<i>E<sub>P</sub><sup>D</sup></i>| &lt; 1)?",
+        options: [
+          "Vì ở miền không co giãn, người tiêu dùng sẽ ngừng mua hàng hoàn toàn.",
+          "Vì ở miền không co giãn, chi phí cận biên luôn âm.",
+          "Vì ở miền không co giãn, doanh thu cận biên <i>MR</i> âm trong khi <i>MC</i> luôn không âm.",
+          "Vì Chính phủ cấm đặt giá thấp trên đường cầu."
+        ],
+        ans: 2,
+        exp: "Khi |<i>E<sub>P</sub><sup>D</sup></i>| &lt; 1, giảm giá (tăng sản lượng) làm <i>TR</i> giảm ⇒ <b><i>MR</i> &lt; 0</b>. Không thể thỏa mãn <i>MR = MC</i> khi <i>MC ≥ 0</i>; do đó nhà độc quyền luôn hoạt động ở miền cầu co giãn (|<i>E<sub>P</sub><sup>D</sup></i>| &gt; 1)."
+      },
+      {
+        id: 74, ch: 4, type: "Bẫy đề thi",
+        q: "Chính phủ đánh một khoản <b>thuế khoán <i>T</i> = 200 triệu đồng</b> vào một hãng độc quyền bán đang có lợi nhuận lớn. Trong ngắn hạn, sản lượng và giá bán của hãng sẽ thay đổi thế nào?",
+        options: [
+          "Sản lượng giảm xuống và giá bán tăng lên để bù tiền thuế.",
+          "Cả sản lượng và giá bán đều giữ nguyên, lợi nhuận giảm đúng 200 triệu đồng.",
+          "Giá bán tăng đúng bằng 200 triệu đồng chia cho số lượng sản phẩm.",
+          "Sản lượng tăng lên để giảm chi phí cố định bình quân."
+        ],
+        ans: 1,
+        exp: "Thuế khoán chỉ làm tăng <i>FC</i>, <b>không làm thay đổi đường <i>MC</i></b> và đường <i>MR</i>. Do đó điểm <i>MR = MC</i> không đổi ⇒ <b>giá và sản lượng không đổi</b>, hãng tự gánh trọn 200 triệu từ lợi nhuận."
+      },
+      {
+        id: 75, ch: 4, type: "Lý thuyết",
+        q: "Khi nhà độc quyền bán thực hiện <b>phân biệt giá hoàn hảo (cấp 1)</b>, kết cục nào sau đây là <b>ĐÚNG</b>?",
+        options: [
+          "Thặng dư tiêu dùng <i>CS</i> đạt cực đại.",
+          "Sản lượng giảm đi một nửa so với cạnh tranh hoàn hảo.",
+          "Đường <i>MR</i> trùng khít với đường cầu, <i>CS</i> = 0 và phần mất không <i>DWL</i> = 0.",
+          "Lợi nhuận của nhà độc quyền bằng 0."
+        ],
+        ans: 2,
+        exp: "Bán cho mỗi khách hàng đúng bằng giá tối đa họ sẵn sàng trả ⇒ doanh thu tăng thêm của từng đơn vị đúng bằng giá trên đường cầu (<i>MR ≡ D</i>), hãng thu trọn toàn bộ thặng dư tiêu dùng (<i>CS</i> = 0), sản lượng đạt mức cạnh tranh nên <b><i>DWL</i> = 0</b>."
+      },
+
+      // --- 4D: Cạnh tranh độc quyền & Độc quyền tập đoàn (5 câu) ---
+      {
+        id: 76, ch: 4, type: "Lý thuyết",
+        q: "Trong thị trường <b>cạnh tranh độc quyền</b>, yếu tố nào tạo ra sức mạnh thị trường (đường cầu dốc xuống) cho mỗi doanh nghiệp?",
+        options: [
+          "Rào cản gia nhập thị trường tuyệt đối.",
+          "Sự khác biệt hóa sản phẩm về mẫu mã, chất lượng, thương hiệu hoặc vị trí.",
+          "Chỉ có duy nhất một nhà cung ứng trên toàn thị trường.",
+          "Sự cấu kết giá bắt buộc giữa tất cả các hãng."
+        ],
+        ans: 1,
+        exp: "Khác với cạnh tranh hoàn hảo (sản phẩm đồng nhất), cạnh tranh độc quyền có <b>sự khác biệt hóa sản phẩm</b>, tạo ra lòng trung thành nhất định từ khách hàng."
+      },
+      {
+        id: 77, ch: 4, type: "Bẫy đề thi",
+        q: "So sánh trạng thái <b>cân bằng dài hạn</b> của hãng cạnh tranh độc quyền (CTĐQ) với hãng cạnh tranh hoàn hảo (CTHH), điểm giống và khác nhau là:",
+        options: [
+          "Đều có Π<sub>kinh tế</sub> &gt; 0 và đều sản xuất tại <i>ATC<sub>min</sub></i>.",
+          "Đều có Π<sub>kinh tế</sub> = 0 (<i>P = ATC</i>), nhưng hãng CTĐQ sản xuất dưới quy mô hiệu quả (<i>ATC<sub>min</sub></i>) và đặt <i>P &gt; MC</i>.",
+          "Hãng CTĐQ có Π<sub>kinh tế</sub> &gt; 0, còn hãng CTHH có Π<sub>kinh tế</sub> = 0.",
+          "Hãng CTĐQ đặt <i>P = MC</i>, còn hãng CTHH đặt <i>P &gt; MC</i>."
+        ],
+        ans: 1,
+        exp: "Cả hai đều tự do gia nhập dài hạn nên <b>Π<sub>kinh tế</sub> = 0</b>. Tuy nhiên do đường cầu CTĐQ dốc xuống tiếp xúc với nhánh dốc xuống của <i>ATC</i>, nên CTĐQ có <b>công suất dư thừa</b> (<i>Q &lt; Q<sub>ATC min</sub></i>) và đặt <b><i>P &gt; MC</i></b>."
+      },
+      {
+        id: 78, ch: 4, type: "Lý thuyết",
+        q: "Đặc trưng quan trọng nhất giúp nhận diện thị trường <b>độc quyền tập đoàn</b> (độc quyền nhóm) là:",
+        options: [
+          "Có rất nhiều doanh nghiệp nhỏ không thể ảnh hưởng đến giá.",
+          "Chỉ có một số ít hãng lớn chi phối và quyết định của mỗi hãng phụ thuộc lẫn nhau.",
+          "Các doanh nghiệp hoàn toàn tự do gia nhập ngành với chi phí bằng 0.",
+          "Hãng hoàn toàn không quan tâm đến phản ứng của đối thủ cạnh tranh."
+        ],
+        ans: 1,
+        exp: "Từ khóa nhận diện độc quyền tập đoàn trong đề thi NEU: <b>\"một số ít hãng lớn\"</b> và <b>\"phụ thuộc lẫn nhau\"</b> (tương tác chiến lược)."
+      },
+      {
+        id: 79, ch: 4, type: "Lý thuyết",
+        q: "Công cụ phân tích toán học nào được các nhà kinh tế sử dụng phổ biến nhất để nghiên cứu hành vi chiến lược trong thị trường độc quyền tập đoàn?",
+        options: [
+          "Đường cong Laffer.",
+          "Lý thuyết trò chơi (Game Theory) và cân bằng Nash.",
+          "Hệ số Lerner thuần túy.",
+          "Đường giới hạn khả năng sản xuất <i>PPF</i>."
+        ],
+        ans: 1,
+        exp: "Vì hành vi của các hãng phụ thuộc lẫn nhau, <b>Lý thuyết trò chơi</b> (tìm chiến lược trội, cân bằng Nash) là công cụ phân tích cốt lõi."
+      },
+      {
+        id: 80, ch: 4, type: "Lý thuyết",
+        q: "Trong mô hình <b>\"Thế tiến thoái lưỡng nan của người tù\"</b> áp dụng cho hai hãng độc quyền tập đoàn, nếu cả hai cùng theo đuổi lợi ích riêng tối đa mà không có sự ràng buộc hợp tác, kết cục cân bằng thường là:",
+        options: [
+          "Cả hai hãng cùng hợp tác giữ giá độc quyền cao.",
+          "Một hãng phá sản và rời khỏi thị trường.",
+          "Cả hai cùng chọn chiến lược bất hợp tác (cạnh tranh giá/tăng sản lượng), khiến lợi nhuận chung thấp hơn khi hợp tác.",
+          "Chính phủ bắt buộc sáp nhập hai hãng."
+        ],
+        ans: 2,
+        exp: "Chiến lược trội của mỗi hãng riêng lẻ là phá vỡ thỏa thuận để giành thị phần; khi cả hai cùng làm vậy sẽ rơi vào cân bằng Nash bất hợp tác với mức <b>lợi nhuận thấp hơn</b> phương án cùng hợp tác."
+      }
+    ];
+
+    // ===================== HẰNG SỐ & TRẠNG THÁI ỨNG DỤNG =====================
+    const STORAGE_KEY = 'neu_ktvm1_80_exam_state_v1';
+    const THEME_KEY = 'neu_ktvm1_theme';
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    const CHAPTER_NAMES = {
+      1: 'Chương 1: Tổng quan',
+      2: 'Chương 2: Cung - Cầu & Thuế',
+      3: 'Chương 3: Phúc lợi & XNK',
+      4: 'Chương 4: Chi phí & 4 Thị trường'
+    };
+
+    let state = {
+      phase: 'start',       // 'start' | 'exam' | 'result'
+      mode: 'exam',         // 'exam' | 'practice'
+      scope: 'all',
+      durationMin: 90,
+      remainingSec: 5400,
+      elapsedSec: 0,
+      currentIndex: 0,
+      items: [],            // [{ qId, optOrder: [0,1,2,3], selected: null|0..3, flagged: false }]
+      navFilter: 'all',
+      reviewFilter: 'all',
+      reviewChFilter: 'all',
+      submitted: false,
+      timerHandle: null,
+      confirmAction: null
+    };
+
+    // Tham chiếu nhanh DOM helper
+    const $ = (id) => document.getElementById(id);
+
+    // ===================== TIỆN ÍCH CHUNG =====================
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+    }
+
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    function getQuestionById(id) {
+      return QUESTION_BANK.find((q) => q.id === id);
+    }
+
+    // Lưu trạng thái an toàn vào localStorage
+    function saveProgress() {
+      if (state.phase !== 'exam') return;
+      try {
+        const payload = {
+          mode: state.mode,
+          scope: state.scope,
+          durationMin: state.durationMin,
+          remainingSec: state.remainingSec,
+          elapsedSec: state.elapsedSec,
+          currentIndex: state.currentIndex,
+          items: state.items,
+          savedAt: Date.now()
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {
+        // Bỏ qua nếu trình duyệt chặn localStorage
+      }
+    }
+
+    function clearSavedProgress() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+    }
+
+    function checkSavedProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (!data || !Array.isArray(data.items) || data.items.length === 0) return;
+        const answered = data.items.filter((x) => x.selected !== null).length;
+        $('resume-info').textContent = `Đã làm ${answered}/${data.items.length} câu • Chế độ ${data.mode === 'exam' ? 'Thi thật' : 'Luyện tập'}`;
+        $('resume-banner').classList.remove('hidden');
+      } catch (e) {}
+    }
+
+    // ===================== GIAO DIỆN SÁNG / TỐI =====================
+    function initTheme() {
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      } catch (e) {}
+    }
+
+    // ===================== ĐIỀU KHIỂN MÀN HÌNH =====================
+    function switchScreen(phase) {
+      state.phase = phase;
+      $('screen-start').classList.toggle('hidden', phase !== 'start');
+      $('screen-exam').classList.toggle('hidden', phase !== 'exam');
+      $('screen-result').classList.toggle('hidden', phase !== 'result');
+
+      const inExam = phase === 'exam';
+      $('header-timer-wrap').classList.toggle('hidden', !inExam);
+      $('header-timer-wrap').classList.toggle('flex', inExam);
+      $('btn-submit-top').classList.toggle('hidden', !inExam);
+      $('btn-mobile-nav').classList.toggle('hidden', !inExam);
+      $('header-progress-track').classList.toggle('hidden', !inExam);
+
+      if (phase === 'start') {
+        $('header-subtitle').textContent = 'Cấu trúc thi kết thúc học phần (80 câu)';
+      } else if (phase === 'exam') {
+        $('header-subtitle').textContent = state.mode === 'exam' ? 'Chế độ Thi thật NEU' : 'Chế độ Luyện tập';
+      } else {
+        $('header-subtitle').textContent = 'Kết quả & Phân tích bài thi';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ===================== ĐỒNG HỒ BẤM GIỜ =====================
+    function stopTimer() {
+      if (state.timerHandle) {
+        clearInterval(state.timerHandle);
+        state.timerHandle = null;
+      }
+    }
+
+    function updateTimerUI() {
+      const el = $('timer-display');
+      const wrap = $('header-timer-wrap');
+      if (state.durationMin === 0) {
+        el.textContent = formatTime(state.elapsedSec);
+        wrap.classList.remove('text-amber-600', 'text-rose-600', 'timer-urgent');
+        return;
+      }
+      el.textContent = formatTime(state.remainingSec);
+      wrap.classList.remove('text-amber-600', 'dark:text-amber-400', 'text-rose-600', 'dark:text-rose-400', 'timer-urgent');
+      if (state.remainingSec <= 180) {
+        wrap.classList.add('text-rose-600', 'dark:text-rose-400', 'timer-urgent');
+      } else if (state.remainingSec <= 600) {
+        wrap.classList.add('text-amber-600', 'dark:text-amber-400');
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      updateTimerUI();
+      state.timerHandle = setInterval(() => {
+        state.elapsedSec += 1;
+        if (state.durationMin > 0) {
+          state.remainingSec -= 1;
+          if (state.remainingSec <= 0) {
+            state.remainingSec = 0;
+            updateTimerUI();
+            stopTimer();
+            showToast('Hết thời gian! Hệ thống tự động nộp bài.');
+            finalizeExam();
+            return;
+          }
+        }
+        updateTimerUI();
+        if (state.elapsedSec % 5 === 0) saveProgress();
+      }, 1000);
+    }
+
+    // ===================== KHỞI TẠO BÀI THI =====================
+    function buildQuestionList(scope, shuffleQ, shuffleOpt, customIds = null) {
+      let pool = [];
+      if (customIds && customIds.length > 0) {
+        pool = customIds.map((id) => getQuestionById(id)).filter(Boolean);
+      } else if (scope === 'all') {
+        pool = QUESTION_BANK.slice();
+      } else if (scope === 'trap') {
+        pool = QUESTION_BANK.filter((q) => q.type === 'Bẫy đề thi');
+      } else {
+        const chNum = parseInt(scope, 10);
+        pool = QUESTION_BANK.filter((q) => q.ch === chNum);
+      }
+      if (shuffleQ) pool = shuffleArray(pool);
+      return pool.map((q) => ({
+        qId: q.id,
+        optOrder: shuffleOpt ? shuffleArray([0, 1, 2, 3]) : [0, 1, 2, 3],
+        selected: null,
+        flagged: false
+      }));
+    }
+
+    function startExam(customIds = null) {
+      const scope = $('select-scope').value;
+      const durationMin = customIds ? Math.max(10, Math.ceil(customIds.length * 1.1)) : parseInt($('select-duration').value, 10);
+      const shuffleQ = customIds ? true : $('chk-shuffle-q').checked;
+      const shuffleOpt = $('chk-shuffle-opt').checked;
+
+      state.scope = customIds ? 'retry' : scope;
+      state.durationMin = customIds && $('select-duration').value === '0' ? 0 : durationMin;
+      state.remainingSec = state.durationMin * 60;
+      state.elapsedSec = 0;
+      state.currentIndex = 0;
+      state.submitted = false;
+      state.navFilter = 'all';
+      state.items = buildQuestionList(scope, shuffleQ, shuffleOpt, customIds);
+
+      if (state.items.length === 0) {
+        showToast('Không có câu hỏi phù hợp để bắt đầu.');
+        return;
+      }
+
+      clearSavedProgress();
+      saveProgress();
+      switchScreen('exam');
+      renderCurrentQuestion();
+      renderNavGrids();
+      startTimer();
+    }
+
+    function resumeSavedExam() {
+      try {
+        const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (!data) return;
+        state.mode = data.mode || 'exam';
+        state.scope = data.scope || 'all';
+        state.durationMin = typeof data.durationMin === 'number' ? data.durationMin : 90;
+        state.remainingSec = typeof data.remainingSec === 'number' ? data.remainingSec : 5400;
+        state.elapsedSec = typeof data.elapsedSec === 'number' ? data.elapsedSec : 0;
+        state.currentIndex = Math.min(data.currentIndex || 0, data.items.length - 1);
+        state.items = data.items;
+        state.submitted = false;
+        state.navFilter = 'all';
+        switchScreen('exam');
+        renderCurrentQuestion();
+        renderNavGrids();
+        startTimer();
+        showToast('Đã khôi phục bài thi đang làm dở!');
+      } catch (e) {
+        showToast('Không thể khôi phục bài thi cũ.');
+      }
+    }
+
+    // ===================== RENDER CÂU HỎI HIỆN TẠI =====================
+    function getTypeBadgeClass(type) {
+      if (type === 'Tính toán') return 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800';
+      if (type === 'Bẫy đề thi') return 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800';
+      return 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800';
+    }
+
+    function renderCurrentQuestion() {
+      const item = state.items[state.currentIndex];
+      const q = getQuestionById(item.qId);
+      const total = state.items.length;
+      const answeredCount = state.items.filter((x) => x.selected !== null).length;
+
+      // Cập nhật nhãn & tiến độ
+      $('q-number-badge').textContent = `Câu ${state.currentIndex + 1} / ${total}`;
+      $('q-chapter-badge').textContent = CHAPTER_NAMES[q.ch] || `Chương ${q.ch}`;
+      const typeBadge = $('q-type-badge');
+      typeBadge.textContent = q.type;
+      typeBadge.className = `px-2.5 py-1 rounded-xl text-xs font-semibold border ${getTypeBadgeClass(q.type)}`;
+
+      $('inline-answered').textContent = answeredCount;
+      $('inline-total').textContent = total;
+      $('sidebar-stats').textContent = `${answeredCount}/${total}`;
+      $('mobile-drawer-stats').textContent = `${answeredCount}/${total} câu đã chọn`;
+      $('header-progress-bar').style.width = `${Math.round((answeredCount / total) * 100)}%`;
+
+      // Nút cắm cờ
+      const flagBtn = $('btn-flag-q');
+      if (item.flagged) {
+        flagBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border border-amber-400 bg-amber-100 text-amber-900 dark:bg-amber-900/50 dark:text-amber-200 dark:border-amber-600 transition-colors flex items-center gap-1.5';
+        $('flag-label').textContent = 'Đã gắn cờ';
+      } else {
+        flagBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition-colors flex items-center gap-1.5';
+        $('flag-label').textContent = 'Đánh dấu xem lại';
+      }
+
+      // Nội dung câu hỏi
+      $('q-text').innerHTML = q.q;
+
+      // Danh sách đáp án
+      const optWrap = $('q-options');
+      optWrap.innerHTML = '';
+      const showInstantFeedback = state.mode === 'practice' && item.selected !== null;
+
+      item.optOrder.forEach((origIdx, dispIdx) => {
+        const isSelected = item.selected === origIdx;
+        const isCorrect = origIdx === q.ans;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+
+        let cls = 'opt-btn w-full text-left p-4 rounded-2xl border-2 transition-all flex items-start gap-3.5 active:scale-[0.99] ';
+        let letterCls = 'w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 transition-colors ';
+
+        if (showInstantFeedback) {
+          if (isCorrect) {
+            cls += 'border-emerald-500 bg-emerald-50/90 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-100';
+            letterCls += 'bg-emerald-600 text-white';
+          } else if (isSelected && !isCorrect) {
+            cls += 'border-rose-500 bg-rose-50/90 dark:bg-rose-950/40 text-rose-950 dark:text-rose-100';
+            letterCls += 'bg-rose-600 text-white';
+          } else {
+            cls += 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 opacity-65';
+            letterCls += 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+          }
+        } else if (isSelected) {
+          cls += 'border-neu-700 bg-blue-50/80 dark:bg-blue-950/45 dark:border-blue-500 text-slate-900 dark:text-white shadow-sm';
+          letterCls += 'bg-neu-800 dark:bg-blue-600 text-white';
+        } else {
+          cls += 'border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 hover:border-blue-300 dark:hover:border-blue-700 hover:bg-slate-50 dark:hover:bg-slate-800/70';
+          letterCls += 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+        }
+
+        btn.className = cls;
+        btn.innerHTML = `<span class="${letterCls}">${LETTERS[dispIdx]}</span><span class="pt-0.5 text-sm sm:text-base leading-snug font-medium flex-1">${q.options[origIdx]}</span>`;
+        btn.addEventListener('click', () => selectOption(origIdx));
+        optWrap.appendChild(btn);
+      });
+
+      // Hộp giải thích (Practice mode)
+      const expBox = $('q-explanation-box');
+      if (showInstantFeedback) {
+        const right = item.selected === q.ans;
+        expBox.classList.remove('hidden');
+        expBox.className = `mt-6 p-4 sm:p-5 rounded-2xl border fade-in ${
+          right
+            ? 'bg-emerald-50 border-emerald-200 dark:bg-emerald-950/35 dark:border-emerald-800'
+            : 'bg-rose-50 border-rose-200 dark:bg-rose-950/35 dark:border-rose-800'
+        }`;
+        $('q-exp-title').className = `flex items-center gap-2 font-bold text-sm mb-1.5 ${
+          right ? 'text-emerald-800 dark:text-emerald-300' : 'text-rose-800 dark:text-rose-300'
+        }`;
+        const correctDispLetter = LETTERS[item.optOrder.indexOf(q.ans)];
+        $('q-exp-title').textContent = right
+          ? `Chính xác! (Đáp án ${correctDispLetter})`
+          : `Chưa chính xác! Đáp án đúng là ${correctDispLetter}.`;
+        $('q-exp-body').innerHTML = q.exp;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      // Nút trước / tiếp
+      $('btn-prev').disabled = state.currentIndex === 0;
+      if (state.currentIndex === total - 1) {
+        $('btn-next').innerHTML = `<span>Nộp bài</span><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+      } else {
+        $('btn-next').innerHTML = `<span>Câu tiếp</span><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>`;
+      }
+    }
+
+    function selectOption(origIdx) {
+      const item = state.items[state.currentIndex];
+      // Trong chế độ luyện tập, vẫn cho phép đổi chọn để xem giải thích hoặc khóa luôn? Để linh hoạt: cho phép bấm chọn lần đầu cố định hoặc đổi lại ở chế độ thi thật
+      if (state.mode === 'practice' && item.selected !== null) {
+        showToast('Ở chế độ Luyện tập, đáp án câu này đã được chấm.');
+        return;
+      }
+      item.selected = origIdx;
+      saveProgress();
+      renderCurrentQuestion();
+      renderNavGrids();
+    }
+
+    function toggleFlag() {
+      const item = state.items[state.currentIndex];
+      item.flagged = !item.flagged;
+      saveProgress();
+      renderCurrentQuestion();
+      renderNavGrids();
+    }
+
+    function goToQuestion(idx) {
+      if (idx < 0 || idx >= state.items.length) return;
+      state.currentIndex = idx;
+      saveProgress();
+      renderCurrentQuestion();
+      renderNavGrids();
+      // Đóng mobile drawer nếu đang mở
+      $('mobile-drawer').classList.add('hidden');
+    }
+
+    // ===================== RENDER LƯỚI SỐ CÂU 1-80 =====================
+    function buildGridHTML(targetEl) {
+      targetEl.innerHTML = '';
+      state.items.forEach((item, idx) => {
+        if (targetEl.id === 'desktop-q-grid') {
+          if (state.navFilter === 'unanswered' && item.selected !== null) return;
+          if (state.navFilter === 'flagged' && !item.flagged) return;
+        }
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = idx + 1;
+        const isCurrent = idx === state.currentIndex;
+
+        let cls = 'h-9 rounded-xl text-xs font-bold transition-all flex items-center justify-center relative ';
+        if (state.mode === 'practice' && item.selected !== null) {
+          const q = getQuestionById(item.qId);
+          if (item.selected === q.ans) {
+            cls += 'bg-emerald-600 text-white ';
+          } else {
+            cls += 'bg-rose-600 text-white ';
+          }
+        } else if (item.selected !== null) {
+          cls += 'bg-neu-700 text-white ';
+        } else if (item.flagged) {
+          cls += 'bg-amber-100 text-amber-900 border-2 border-amber-500 dark:bg-amber-900/40 dark:text-amber-200 ';
+        } else {
+          cls += 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 ';
+        }
+        if (isCurrent) {
+          cls += 'ring-2 ring-offset-2 ring-neu-600 dark:ring-blue-400 dark:ring-offset-slate-900 scale-105 ';
+        }
+        btn.className = cls;
+
+        if (item.flagged && item.selected !== null) {
+          const dot = document.createElement('span');
+          dot.className = 'w-2 h-2 rounded-full bg-amber-400 absolute -top-0.5 -right-0.5 ring-1 ring-white dark:ring-slate-900';
+          btn.appendChild(dot);
+        }
+
+        btn.addEventListener('click', () => goToQuestion(idx));
+        targetEl.appendChild(btn);
+      });
+
+      if (targetEl.children.length === 0) {
+        targetEl.innerHTML = '<div class="col-span-5 text-center text-xs text-slate-400 py-6">Không có câu hỏi nào</div>';
+      }
+    }
+
+    function renderNavGrids() {
+      buildGridHTML($('desktop-q-grid'));
+      buildGridHTML($('mobile-q-grid'));
+    }
+
+    // ===================== MODAL XÁC NHẬN (KHÔNG DÙNG ALERT/CONFIRM) =====================
+    function openConfirmModal(title, msg, okText, onOk) {
+      $('modal-confirm-title').textContent = title;
+      $('modal-confirm-msg').textContent = msg;
+      $('btn-modal-ok').textContent = okText;
+      state.confirmAction = onOk;
+      $('modal-confirm').classList.remove('hidden');
+      $('modal-confirm').classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      $('modal-confirm').classList.add('hidden');
+      $('modal-confirm').classList.remove('flex');
+      state.confirmAction = null;
+    }
+
+    function promptSubmit() {
+      const total = state.items.length;
+      const unanswered = state.items.filter((x) => x.selected === null).length;
+      const flagged = state.items.filter((x) => x.flagged).length;
+      let msg = `Bạn chuẩn bị nộp bài (${total - unanswered}/${total} câu đã chọn).`;
+      if (unanswered > 0) msg += ` Còn ${unanswered} câu chưa trả lời.`;
+      if (flagged > 0) msg += ` Có ${flagged} câu đang gắn cờ xem lại.`;
+      msg += ' Bạn chắc chắn muốn kết thúc và chấm điểm ngay?';
+      openConfirmModal('Xác nhận nộp bài', msg, 'Nộp bài ngay', finalizeExam);
+    }
+
+    function promptExit() {
+      openConfirmModal(
+        'Thoát về trang chủ?',
+        'Tiến độ làm bài hiện tại sẽ được lưu lại để bạn có thể tiếp tục bất cứ lúc nào.',
+        'Thoát',
+        () => {
+          stopTimer();
+          saveProgress();
+          checkSavedProgress();
+          switchScreen('start');
+        }
+      );
+    }
+
+    // ===================== CHẤM ĐIỂM & HIỂN THỊ KẾT QUẢ =====================
+    function getNeuGrade(score10) {
+      if (score10 >= 8.5) return { letter: 'A', label: 'Xuất sắc! Phong độ A+ môn KTVM1 NEU.', color: 'text-emerald-600 dark:text-emerald-400' };
+      if (score10 >= 8.0) return { letter: 'B+', label: 'Giỏi! Chỉ cần rà lại vài câu bẫy nữa là lên A.', color: 'text-blue-600 dark:text-blue-400' };
+      if (score10 >= 7.0) return { letter: 'B', label: 'Khá vững! Chú ý các chương có tỷ lệ sai cao.', color: 'text-blue-600 dark:text-blue-400' };
+      if (score10 >= 6.5) return { letter: 'C+', label: 'Trung bình khá. Luyện thêm phần tính toán nhé.', color: 'text-amber-600 dark:text-amber-400' };
+      if (score10 >= 5.5) return { letter: 'C', label: 'Trung bình. Nên ôn lại các công thức cốt lõi.', color: 'text-amber-600 dark:text-amber-400' };
+      if (score10 >= 5.0) return { letter: 'D+', label: 'Cần cố gắng thêm trước kỳ thi chính thức!', color: 'text-orange-600 dark:text-orange-400' };
+      if (score10 >= 4.0) return { letter: 'D', label: 'Mức đạt tối thiểu. Hãy xem kỹ lời giải các câu sai.', color: 'text-orange-600 dark:text-orange-400' };
+      return { letter: 'F', label: 'Chưa đạt. Hãy đọc tờ công thức và làm lại từng chương!', color: 'text-rose-600 dark:text-rose-400' };
+    }
+
+    function finalizeExam() {
+      stopTimer();
+      state.submitted = true;
+      clearSavedProgress();
+      $('resume-banner').classList.add('hidden');
+      $('mobile-drawer').classList.add('hidden');
+
+      const total = state.items.length;
+      let correct = 0, wrong = 0, skip = 0;
+      const chStats = { 1: { c: 0, t: 0 }, 2: { c: 0, t: 0 }, 3: { c: 0, t: 0 }, 4: { c: 0, t: 0 } };
+
+      state.items.forEach((item) => {
+        const q = getQuestionById(item.qId);
+        chStats[q.ch].t += 1;
+        if (item.selected === null) {
+          skip += 1;
+        } else if (item.selected === q.ans) {
+          correct += 1;
+          chStats[q.ch].c += 1;
+        } else {
+          wrong += 1;
+        }
+      });
+
+      const score10 = total > 0 ? (correct / total) * 10 : 0;
+      const grade = getNeuGrade(score10);
+
+      $('result-score-10').textContent = score10.toFixed(2);
+      $('result-grade-badge').textContent = `Điểm chữ: ${grade.letter}`;
+      $('result-headline').textContent = `Đúng ${correct}/${total} câu (${Math.round((correct / total) * 100)}%)`;
+      $('result-comment').textContent = grade.label;
+
+      $('res-correct').textContent = correct;
+      $('res-wrong').textContent = wrong;
+      $('res-skip').textContent = skip;
+      $('res-time').textContent = formatTime(state.elapsedSec);
+
+      // Cập nhật vòng tròn tiến độ
+      const circumference = 2 * Math.PI * 52;
+      const offset = circumference - (correct / total) * circumference;
+      const ring = $('result-ring');
+      ring.style.strokeDashoffset = circumference;
+      setTimeout(() => { ring.style.strokeDashoffset = offset; }, 60);
+
+      // Nút làm lại câu sai
+      const retryBtn = $('btn-retry-wrong');
+      if (wrong + skip === 0) {
+        retryBtn.classList.add('hidden');
+      } else {
+        retryBtn.classList.remove('hidden');
+        retryBtn.textContent = `Làm lại ${wrong + skip} câu sai/bỏ qua`;
+      }
+
+      // Phân tích từng chương
+      const chWrap = $('chapter-breakdown');
+      chWrap.innerHTML = '';
+      [1, 2, 3, 4].forEach((ch) => {
+        const st = chStats[ch];
+        if (st.t === 0) return;
+        const pct = Math.round((st.c / st.t) * 100);
+        const barColor = pct >= 80 ? 'bg-emerald-500' : pct >= 55 ? 'bg-amber-500' : 'bg-rose-500';
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700';
+        card.innerHTML = `
+          <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+            <span class="text-slate-700 dark:text-slate-200 truncate">Chương ${ch}</span>
+            <span class="text-slate-900 dark:text-white">${st.c}/${st.t} (${pct}%)</span>
+          </div>
+          <div class="h-2 w-full rounded-full bg-slate-100 dark:bg-slate-700 overflow-hidden">
+            <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width:${pct}%"></div>
+          </div>
+        `;
+        chWrap.appendChild(card);
+      });
+
+      state.reviewFilter = 'all';
+      state.reviewChFilter = 'all';
+      $('review-ch-filter').value = 'all';
+      updateReviewFilterButtons();
+      renderReviewList();
+      switchScreen('result');
+    }
+
+    function updateReviewFilterButtons() {
+      document.querySelectorAll('.rev-filter-btn').forEach((btn) => {
+        const active = btn.dataset.revfilter === state.reviewFilter;
+        btn.className = active
+          ? 'rev-filter-btn px-3 py-1.5 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm'
+          : 'rev-filter-btn px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+      });
+    }
+
+    function renderReviewList() {
+      const wrap = $('review-list');
+      wrap.innerHTML = '';
+      let count = 0;
+
+      state.items.forEach((item, idx) => {
+        const q = getQuestionById(item.qId);
+        const isCorrect = item.selected === q.ans;
+        const isSkip = item.selected === null;
+
+        if (state.reviewChFilter !== 'all' && String(q.ch) !== state.reviewChFilter) return;
+        if (state.reviewFilter === 'correct' && !isCorrect) return;
+        if (state.reviewFilter === 'wrong' && (isCorrect || isSkip)) return;
+        if (state.reviewFilter === 'skip' && !isSkip) return;
+        if (state.reviewFilter === 'flagged' && !item.flagged) return;
+
+        count += 1;
+        const statusBadge = isSkip
+          ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200">Bỏ qua</span>'
+          : isCorrect
+            ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">Đúng</span>'
+            : '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-300">Sai</span>';
+
+        const card = document.createElement('div');
+        card.className = 'bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm';
+
+        let optionsHtml = '<div class="grid grid-cols-1 gap-2 mt-3">';
+        item.optOrder.forEach((origIdx, dispIdx) => {
+          const sel = item.selected === origIdx;
+          const cor = origIdx === q.ans;
+          let cls = 'px-3.5 py-2.5 rounded-xl border text-sm flex items-start gap-2.5 ';
+          if (cor) {
+            cls += 'bg-emerald-50 border-emerald-400 text-emerald-950 dark:bg-emerald-950/40 dark:border-emerald-600 dark:text-emerald-100 font-semibold';
+          } else if (sel && !cor) {
+            cls += 'bg-rose-50 border-rose-400 text-rose-950 dark:bg-rose-950/40 dark:border-rose-600 dark:text-rose-100 line-through decoration-rose-500/70';
+          } else {
+            cls += 'bg-slate-50/70 border-slate-200 dark:bg-slate-800/50 dark:border-slate-700 text-slate-600 dark:text-slate-300';
+          }
+          const tag = cor ? '<span class="ml-auto text-[11px] font-bold text-emerald-700 dark:text-emerald-300 shrink-0">Đáp án đúng</span>'
+            : sel ? '<span class="ml-auto text-[11px] font-bold text-rose-700 dark:text-rose-300 shrink-0">Bạn chọn</span>' : '';
+          optionsHtml += `<div class="${cls}"><span class="font-bold shrink-0">${LETTERS[dispIdx]}.</span><span class="flex-1">${q.options[origIdx]}</span>${tag}</div>`;
+        });
+        optionsHtml += '</div>';
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-extrabold text-neu-800 dark:text-blue-300">Câu ${idx + 1}</span>
+              <span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Chương ${q.ch}</span>
+              <span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold border ${getTypeBadgeClass(q.type)}">${q.type}</span>
+              ${item.flagged ? '<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">Đã gắn cờ</span>' : ''}
+            </div>
+            ${statusBadge}
+          </div>
+          <div class="text-sm sm:text-base font-semibold leading-relaxed text-slate-900 dark:text-slate-100">${q.q}</div>
+          ${optionsHtml}
+          <div class="mt-3 p-3.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/35 border border-blue-100 dark:border-blue-900/60 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+            <span class="font-bold text-neu-800 dark:text-blue-300">Giải thích: </span>${q.exp}
+          </div>
+        `;
+        wrap.appendChild(card);
+      });
+
+      if (count === 0) {
+        wrap.innerHTML = '<div class="p-8 text-center rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm text-slate-500">Không có câu hỏi nào khớp với bộ lọc hiện tại.</div>';
+      }
+    }
+
+    // ===================== MÁY TÍNH MINI =====================
+    let calcExpr = '';
+    function handleCalc(key) {
+      const display = $('calc-display');
+      if (key === 'C') {
+        calcExpr = '';
+        display.value = '0';
+        return;
+      }
+      if (key === 'DEL') {
+        calcExpr = calcExpr.slice(0, -1);
+        display.value = calcExpr || '0';
+        return;
+      }
+      if (key === '=') {
+        if (!calcExpr) return;
+        try {
+          // Chỉ cho phép ký tự số học an toàn
+          if (!/^[0-9+\-*/().\s]+$/.test(calcExpr)) throw new Error('Invalid');
+          const res = Function('"use strict"; return (' + calcExpr + ')')();
+          if (!Number.isFinite(res)) throw new Error('Math Error');
+          calcExpr = String(Math.round(res * 100000) / 100000);
+          display.value = calcExpr;
+        } catch (e) {
+          display.value = 'Lỗi';
+          calcExpr = '';
+        }
+        return;
+      }
+      calcExpr += key;
+      display.value = calcExpr;
+    }
+
+    // ===================== GẮN SỰ KIỆN KHI TẢI TRANG =====================
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      checkSavedProgress();
+
+      // Chọn chế độ Thi thật / Luyện tập
+      document.querySelectorAll('.mode-card').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.mode = btn.dataset.mode;
+          document.querySelectorAll('.mode-card').forEach((c) => {
+            const active = c.dataset.mode === state.mode;
+            c.className = active
+              ? 'mode-card p-3.5 rounded-2xl border-2 border-neu-700 bg-blue-50/70 dark:bg-blue-950/40 dark:border-blue-500 text-left transition-all'
+              : 'mode-card p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 text-left transition-all';
+          });
+        });
+      });
+
+      // Các nút màn hình chính
+      $('btn-start-exam').addEventListener('click', () => startExam(null));
+      $('btn-resume-saved').addEventListener('click', resumeSavedExam);
+      $('btn-discard-saved').addEventListener('click', () => {
+        clearSavedProgress();
+        $('resume-banner').classList.add('hidden');
+        showToast('Đã xóa bản lưu cũ.');
+      });
+
+      // Thanh điều hướng trong lúc thi
+      $('btn-theme-toggle').addEventListener('click', toggleTheme);
+      $('btn-flag-q').addEventListener('click', toggleFlag);
+      $('btn-prev').addEventListener('click', () => goToQuestion(state.currentIndex - 1));
+      $('btn-next').addEventListener('click', () => {
+        if (state.currentIndex < state.items.length - 1) {
+          goToQuestion(state.currentIndex + 1);
+        } else {
+          promptSubmit();
+        }
+      });
+
+      // Nút nộp bài / thoát
+      $('btn-submit-top').addEventListener('click', promptSubmit);
+      $('btn-submit-sidebar').addEventListener('click', promptSubmit);
+      $('btn-submit-mobile').addEventListener('click', () => {
+        $('mobile-drawer').classList.add('hidden');
+        promptSubmit();
+      });
+      $('btn-exit-sidebar').addEventListener('click', promptExit);
+      $('btn-exit-mobile').addEventListener('click', () => {
+        $('mobile-drawer').classList.add('hidden');
+        promptExit();
+      });
+
+      // Bộ lọc lưới câu hỏi bên phải
+      document.querySelectorAll('.nav-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.navFilter = btn.dataset.navfilter;
+          document.querySelectorAll('.nav-filter-btn').forEach((b) => {
+            b.className = b.dataset.navfilter === state.navFilter
+              ? 'nav-filter-btn py-1 rounded-lg bg-white dark:bg-slate-700 shadow-sm text-slate-900 dark:text-white'
+              : 'nav-filter-btn py-1 rounded-lg text-slate-500 dark:text-slate-400';
+          });
+          renderNavGrids();
+        });
+      });
+
+      // Drawer mobile
+      $('btn-mobile-nav').addEventListener('click', () => $('mobile-drawer').classList.remove('hidden'));
+      $('btn-close-mobile-drawer').addEventListener('click', () => $('mobile-drawer').classList.add('hidden'));
+      $('mobile-drawer-backdrop').addEventListener('click', () => $('mobile-drawer').classList.add('hidden'));
+
+      // Modal xác nhận
+      $('btn-modal-cancel').addEventListener('click', closeConfirmModal);
+      $('btn-modal-ok').addEventListener('click', () => {
+        const fn = state.confirmAction;
+        closeConfirmModal();
+        if (fn) fn();
+      });
+
+      // Modal công thức
+      $('btn-open-formula').addEventListener('click', () => {
+        $('modal-formula').classList.remove('hidden');
+        $('modal-formula').classList.add('flex');
+      });
+      $('btn-close-formula').addEventListener('click', () => {
+        $('modal-formula').classList.add('hidden');
+        $('modal-formula').classList.remove('flex');
+      });
+      $('modal-formula').addEventListener('click', (e) => {
+        if (e.target === $('modal-formula')) {
+          $('modal-formula').classList.add('hidden');
+          $('modal-formula').classList.remove('flex');
+        }
+      });
+
+      // Modal máy tính mini
+      $('btn-open-calc').addEventListener('click', () => $('modal-calc').classList.toggle('hidden'));
+      $('btn-close-calc').addEventListener('click', () => $('modal-calc').classList.add('hidden'));
+      document.querySelectorAll('.calc-btn').forEach((btn) => {
+        btn.addEventListener('click', () => handleCalc(btn.dataset.calc));
+      });
+
+      // Các nút màn hình kết quả
+      $('btn-retry-wrong').addEventListener('click', () => {
+        const wrongIds = state.items
+          .filter((it) => {
+            const q = getQuestionById(it.qId);
+            return it.selected === null || it.selected !== q.ans;
+          })
+          .map((it) => it.qId);
+        startExam(wrongIds);
+      });
+      $('btn-new-attempt').addEventListener('click', () => startExam(null));
+      $('btn-back-home').addEventListener('click', () => {
+        checkSavedProgress();
+        switchScreen('start');
+      });
+
+      // Bộ lọc xem lại lời giải
+      document.querySelectorAll('.rev-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.reviewFilter = btn.dataset.revfilter;
+          updateReviewFilterButtons();
+          renderReviewList();
+        });
+      });
+      $('review-ch-filter').addEventListener('change', (e) => {
+        state.reviewChFilter = e.target.value;
+        renderReviewList();
+      });
+
+      // Phím tắt bàn phím khi đang làm bài
+      document.addEventListener('keydown', (e) => {
+        if (state.phase !== 'exam') return;
+        // Không bắt phím nếu đang mở modal xác nhận
+        if (!$('modal-confirm').classList.contains('hidden')) return;
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+
+        const key = e.key.toLowerCase();
+        const item = state.items[state.currentIndex];
+        if (!item) return;
+
+        if (key === 'arrowleft') {
+          e.preventDefault();
+          goToQuestion(state.currentIndex - 1);
+        } else if (key === 'arrowright') {
+          e.preventDefault();
+          if (state.currentIndex < state.items.length - 1) goToQuestion(state.currentIndex + 1);
+        } else if (key === 'f') {
+          e.preventDefault();
+          toggleFlag();
+        } else {
+          const mapIdx = { a: 0, '1': 0, b: 1, '2': 1, c: 2, '3': 2, d: 3, '4': 3 };
+          if (key in mapIdx) {
+            e.preventDefault();
+            const origIdx = item.optOrder[mapIdx[key]];
+            if (origIdx !== undefined) selectOption(origIdx);
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
